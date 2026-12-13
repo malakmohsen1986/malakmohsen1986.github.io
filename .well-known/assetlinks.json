@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.malakmohsen1986.twa",
+      "sha256_cert_fingerprints": ["BB:DE:64:DD:6F:79:C8:C1:ED:DA:68:FF:12:5C:01:70:9F:1B:93:7A:58:5C:A4:E6:11:48:D8:0A:00:2A:5F:B9"]
+    }
+  }
+]
