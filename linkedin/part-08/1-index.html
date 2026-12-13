@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>الجزء الثامن — Google AI Studio والتطبيقات</title>
+<style>
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: "Noto Sans Arabic", "Noto Sans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lat { font-family: "Noto Sans", sans-serif; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+.nw { white-space: nowrap; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; page-break-after: always; break-after: page; }
+.slide:last-child { page-break-after: auto; }
+
+/* cover */
+.slide--dark { background: #111A24; color: #F7F5F0; }
+.cover__grid { position: absolute; inset: 0;
+  background-image: linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+  background-size: 90px 90px; }
+.cover__inner { position: absolute; inset: 0; padding: 120px 96px 150px; display: flex; flex-direction: column; justify-content: center; }
+.cover__kicker { font-family: "Noto Kufi Arabic", sans-serif; font-size: 30px; color: #E0A83C; letter-spacing: 1px; }
+.cover__big { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 180px; line-height: 1; color: #FFFFFF; margin: 18px 0 6px; direction: ltr; text-align: right; }
+.cover__title { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 600; font-size: 64px; line-height: 1.35; }
+.cover__sub { font-size: 31px; line-height: 1.75; color: #B9C4CC; margin-top: 30px; max-width: 830px; }
+.cover__rule { width: 120px; height: 5px; background: #0E6E68; margin: 54px 0 26px; }
+.cover__series { font-size: 27px; color: #8FA0AB; }
+
+/* divider */
+.divider { background: #0E6E68; }
+.divider__num { position: absolute; top: 92px; right: 96px; font-family: "Noto Sans", sans-serif; font-size: 150px; font-weight: 700; color: #ffffff22; line-height: 1; direction: ltr; }
+.divider__inner { position: absolute; right: 96px; left: 96px; top: 520px; }
+.divider__title { font-family: "Noto Kufi Arabic", sans-serif; font-size: 92px; font-weight: 700; line-height: 1.25; color: #fff; }
+.divider__sub { font-size: 32px; line-height: 1.7; color: #D6EAE7; margin-top: 28px; }
+
+/* content: em-based so one font-size on .s-body scales the slide */
+.slide--paper { background: #FAF8F4; }
+.s-head { position: absolute; top: 64px; right: 84px; left: 84px; display: flex; justify-content: space-between; align-items: baseline; }
+.s-kicker { font-family: "Noto Kufi Arabic", sans-serif; font-size: 24px; color: #0E6E68; letter-spacing: .5px; }
+.s-mark { font-size: 20px; color: #9AA0A6; }
+.s-body { position: absolute; top: 140px; right: 84px; left: 84px; bottom: 132px; display: flex; flex-direction: column; font-size: 33px; }
+.s-body > * { flex: 0 0 auto; }
+.s-title { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 600; font-size: 1.636em; line-height: 1.42; color: #111A24; }
+.s-text { font-size: 1em; line-height: 1.9; color: #2B3742; margin-top: 0.909em; }
+.note { font-size: 0.727em; line-height: 1.7; color: #6B7280; margin-top: 0.788em; padding-right: 0.667em; border-right: 4px solid #E0A83C; }
+.quick { margin-top: auto; background: #FFFFFF; border: 2px solid #E7E2D8; border-right: 7px solid #0E6E68; border-radius: 16px; padding: 0.667em 0.848em; }
+.quick__label { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.636em; color: #C97B2A; letter-spacing: 1px; margin-bottom: 0.242em; }
+.quick__text { font-size: 0.818em; line-height: 1.75; color: #2B3742; }
+.quick--solid { background: #0E6E68; border-color: #0E6E68; }
+.quick--solid .quick__label { color: #BFE3DE; }
+.quick--solid .quick__text { color: #FFFFFF; }
+.code { margin-top: 0.788em; background: #111A24; color: #EDF5F3; font-family: "Noto Sans Arabic", "Noto Sans", sans-serif; font-size: 0.727em; line-height: 1.9; padding: 0.667em 0.848em; border-radius: 14px; direction: rtl; text-align: right; }
+.s-foot { position: absolute; bottom: 52px; right: 84px; left: 84px; display: flex; justify-content: space-between; align-items: center; font-size: 21px; color: #9AA0A6; }
+.s-foot--dark { color: #7E8B95; }
+.s-num { font-family: "Noto Sans", sans-serif; font-weight: 600; direction: ltr; }
+
+/* chips */
+.chips { margin-top: 1.03em; display: grid; grid-template-columns: 1fr; gap: 0.424em; }
+.chip { background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 18px; padding: 0.606em 0.788em; }
+.chip__name { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 0.788em; color: #0E6E68; direction: ltr; text-align: right; }
+.chip__desc { font-size: 0.758em; line-height: 1.6; color: #2B3742; margin-top: 0.182em; }
+
+/* flow */
+.flow { margin-top: 1.212em; display: flex; flex-direction: row; align-items: stretch; justify-content: space-between; }
+.node { flex: 1 1 0; background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 18px; padding: 0.606em 0.424em; text-align: center; }
+.node__name { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 0.697em; color: #0E6E68; direction: ltr; }
+.node__desc { font-size: 0.606em; line-height: 1.55; color: #46525C; margin-top: 0.303em; }
+.arrow { align-self: center; font-size: 0.909em; color: #C0B9AC; padding: 0 0.242em; }
+
+/* table */
+.tbl { width: 100%; margin-top: 0.909em; border-collapse: collapse; font-size: 0.667em; line-height: 1.55; }
+.tbl th { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.697em; color: #111A24; text-align: right; padding: 0.424em 0.364em; border-bottom: 3px solid #111A24; }
+.tbl td { padding: 0.424em 0.364em; border-bottom: 1.5px solid #E7E2D8; color: #2B3742; vertical-align: top; }
+.tbl td:first-child { font-weight: 600; color: #111A24; }
+.tbl .hl { background: #EDF5F3; }
+.tbl--sm { font-size: 0.606em; }
+.tbl--sm th { font-size: 0.636em; padding: 0.333em 0.303em; }
+.tbl--sm td { padding: 0.333em 0.303em; }
+
+/* bullets */
+.blist { margin-top: 0.909em; list-style: none; }
+.blist li { position: relative; padding-right: 1.212em; font-size: 0.879em; line-height: 1.8; color: #2B3742; margin-bottom: 0.606em; }
+.blist li:before { content: ""; position: absolute; right: 0; top: 0.576em; width: 14px; height: 14px; border-radius: 50%; background: #0E6E68; }
+
+/* columns */
+.cols { display: flex; gap: 0.727em; margin-top: 1.03em; }
+.col { flex: 1; background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 20px; padding: 0.727em 0.667em; }
+.col--soft { background: #EDF5F3; border-color: #CFE3DF; }
+.col__t { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.758em; color: #111A24; margin-bottom: 0.424em; }
+.mini { list-style: none; }
+.mini li { font-size: 0.667em; line-height: 1.65; color: #2B3742; padding-right: 0.667em; position: relative; margin-bottom: 0.364em; }
+.mini li:before { content: ""; position: absolute; right: 0; top: 0.424em; width: 9px; height: 9px; background: #0E6E68; }
+
+/* steps */
+.steps { margin-top: 0.97em; }
+.step { display: flex; align-items: flex-start; background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 16px; padding: 0.485em 0.667em; margin-bottom: 0.364em; }
+.step__n { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.758em; color: #0E6E68; width: 58px; flex: none; }
+.step__t { font-size: 0.788em; line-height: 1.65; color: #2B3742; }
+
+/* closing */
+.closing .s-title { font-size: 1.758em; }
+.closing .blist li { font-size: 0.909em; }
+
+@media screen {
+  html, body { background: #0B1117; }
+  body { padding: 0 0 48px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+         max-width: 760px; margin: 0 auto; padding: 16px 16px 12px; color: #F7F5F0;
+         font-family: "Noto Kufi Arabic", sans-serif; }
+  .bar__t { font-size: 17px; line-height: 1.5; }
+  .bar__t small { display: block; font-family: "Noto Sans Arabic", sans-serif; font-size: 13px; color: #9AA6B2; margin-top: 4px; }
+  .bar__btn { flex: none; background: #0E6E68; color: #fff; text-decoration: none;
+              font-family: "Noto Sans Arabic", sans-serif; font-size: 14px;
+              padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .frame { width: 100%; max-width: 760px; position: relative; overflow: hidden;
+           border-radius: 12px; background: #FAF8F4; box-shadow: 0 2px 14px #0006; }
+  .frame > .slide { transform-origin: top right; }
+}
+@media print { .bar { display: none !important; } .frame { display: contents; } }
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap">
+</head><body>
+<div class="bar">
+  <div class="bar__t">الإعلام في زمن الذكاء الاصطناعي — الجزء 08: Google AI Studio والتطبيقات
+    <small>ملاك محسن · اسحبي لتحت للتنقل بين الصفحات</small></div>
+</div>
+<div class="deck">
+<div class="frame"><section class="slide slide--dark"><div class="cover__grid"></div>
+<div class="cover__inner">
+  <div class="cover__kicker">سلسلة الإعلام في زمن الذكاء الاصطناعي</div>
+  <div class="cover__big">08</div>
+  <div class="cover__title">Google AI Studio<br>والتطبيقات</div>
+  <div class="cover__sub">من التسجيل، للواجهات، لبناء تطبيق شغال بلينك تسيبيه لحد. كل الأرقام من مصادر جوجل الرسمية، واللي مش منشور مكتوب إنه مش منشور.</div>
+  <div class="cover__rule"></div>
+  <div class="cover__series">الجزء الثامن — ملاك محسن</div>
+</div><div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">01</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">قبل ما نبدأ</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:31.5px;">
+  <div class="s-title">دي مش أداة دردشة، دي ورشة</div>
+  <p class="s-text">مساحة عمل على الويب فيها أربع حاجات في مكان واحد: تجربة الموديلات، وبناء تطبيق كامل بالكلام، ووكلاء جاهزين، ومفاتيح API بمشاريعها. الفرق عن Gemini العادي إن هنا بتطلع حاجة تشتغل من غيرك.</p>
+  <div class="chips"><div class="chip"><div class="chip__name"><span class="lat">Playground</span></div><div class="chip__desc">تجربة البرومبت والموديلات، وأهم شاشة هتقعد فيها كل يوم.</div></div><div class="chip"><div class="chip__name"><span class="lat">Build</span></div><div class="chip__desc">تطبيق ويب أو أندرويد من وصف بالكلام، بلينك تشاركيه.</div></div><div class="chip"><div class="chip__name"><span class="lat">Agents</span></div><div class="chip__desc">وكلاء من قوالب جاهزة، بمشغلات مجدولة وويب هوك.</div></div><div class="chip"><div class="chip__name"><span class="lat">API Keys</span></div><div class="chip__desc">المفتاح والمشروع والحدود والفوترة في لوحة واحدة.</div></div></div>
+  <p class="note">المصدر: ai.google.dev/gemini-api/docs/ai-studio، والشروط الإضافية للـAPI.</p>
+  <div class="quick"><div class="quick__label">خد بالك</div><div class="quick__text">أهم حاجة: المجاني معناه إن جوجل تستخدم محتواك للتحسين، ومراجعين بشريين ممكن يقرأوا. شغل عميل أو بيانات حساسة مايتحطش فيه.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">02</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">01</div>
+<div class="divider__inner"><div class="divider__title">التسجيل</div><div class="divider__sub">مين ينفع يفتح، وإيه اللي بيتطلب قبل أول ضغطة</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">03</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التسجيل</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">AI Studio بيفتح من المتصفح، بدون تثبيت حاجة</div>
+  <p class="s-text">مفيش برنامج تنزليه ولا إعدادات على الجهاز. بتفتح الصفحة بحساب جوجل، بتقبل الشروط، وجوجل بتعمل لك مشروع ومفتاح تلقائيًا. اللي بيتغير بعد كده هو إنك بتختار الموديل، وبتظبط تعليمات النظام، وبتاخد الكود أو تنشر التطبيق.</p>
+  <div class="cols"><div class="col"><div class="col__t">تطبيق Gemini العادي</div><ul class="mini"><li>لمين: أي حد عايز يسأل ويحكي</li><li>بيطلع: إجابات ومحتوى</li><li>الحدود: حدود الاشتراك</li><li>الخصوصية: حسب إعدادات حسابك</li></ul></div>
+<div class="col col--soft"><div class="col__t">Google AI Studio</div><ul class="mini"><li>لمين: شغل وبناء، مش استهلاك شخصي</li><li>بيطلع: برومبت مضبوط، كود، تطبيق بلينك، مفتاح</li><li>الحدود: حدود مشروع API منفصلة</li><li>الخصوصية: المجاني بيستخدم محتواك</li></ul></div></div>
+  <p class="note">المصدر: ai.google.dev/gemini-api/docs/ai-studio، والشروط الإضافية.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">القاعدة: Gemini للكلام، وAI Studio للشغل اللي بيفضل شغال بعد ما تقفل اللابتوب.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">04</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التسجيل</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">أربع شروط قبل أي خطوة، وواحد منهم بيسقط الحساب</div>
+  <p class="s-text">السن ١٨ سنة أو أكثر، ده مكتوب صريح في الشروط الإضافية، والحساب اللي تاريخ ميلاده أقل من كده بيتحوّل لصفحة تحقق. والاستخدام للمطورين لأغراض مهنية أو تجارية، مش لتطبيق موجّه للمستهلكين. والمنطقة لازم تكون متاحة، ومصر موجودة بالاسم في القائمة.</p>
+  <ul class="blist"><li>المنطقة: أي <span class="lat">VPN</span> بيوديك على منطقة غير مدعومة بيقفل الصفحة برسالة 403.</li><li>الحساب: حساب جوجل واحد في المتصفح، لأن تعدد الحسابات سبب مباشر لخطأ الوصول.</li><li>الموافقة: شروط خدمة جوجل، والشروط الإضافية لـ<span class="lat">Gemini API</span>.</li></ul>
+  <p class="note">المصادر: available-regions، والشروط الإضافية، وصفحة استكشاف الأخطاء.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو الصفحة قافلة عندك، مش لازم تغيّر حاجة في الجهاز: اقفل الـVPN، وافتح نافذة خاصة بحساب واحد، وجرب تاني.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">05</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التسجيل</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:30.5px;">
+  <div class="s-title">الخطوات بالتفصيل، من الصفحة للمفتاح</div>
+  <p class="s-text">أول ما تقبل الشروط، جوجل بتنشئ مشروع Google Cloud افتراضي ومعاه مفتاح API. المشروع هو اللي بيحدد الفوترة والصلاحيات والحدود، فاسمه مش تفصيلة شكلية، وتقدر تغيّريه من صفحة Projects. ولو عندك مشروع قديم، بتستورديه من Dashboard ثم Import projects.</p>
+  <div class="steps"><div class="step"><div class="step__n">١</div><div class="step__t">افتح <span class="lat">aistudio.google.com</span> من متصفح عادي، بحساب واحد.</div></div><div class="step"><div class="step__n">٢</div><div class="step__t">اقبل الشروط، وهتتخلق لك مشروع ومفتاح تلقائي.</div></div><div class="step"><div class="step__n">٣</div><div class="step__t">سمّي المشروع باسم مفهوم من صفحة Projects.</div></div><div class="step"><div class="step__n">٤</div><div class="step__t">افتح API Keys واعمل مفتاح لو محتاج واحد جديد.</div></div><div class="step"><div class="step__n">٥</div><div class="step__t">افتح Usage وشوف حدود مشروعك قبل ما تبني عليه.</div></div></div>
+  <p class="note">المصادر: api-key، وworkspace. الصلاحيات المطلوبة لإنشاء مشروع مذكورة بالاسم في التوثيق.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">حدود الحساب: ١٠ مشاريع منشأة و٥٠ مستورد. لو وصلت للحد، امسح مشروع مش مستخدم.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">06</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التسجيل</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:29.5px;">
+  <div class="s-title">مش محتاج بطاقة بنكية، إلا في أربع حالات</div>
+  <p class="s-text">الخطة المجانية بتشتغل من غير أي بيانات دفع. البطاقة بتدخل في أربع حالات كلها اختيارية: الترقية للمدفوع، ونشر تطبيق على مشروع مدفوع، ودومين مخصص، وكريدت خطط Google AI.</p>
+  <div class="chips"><div class="chip"><div class="chip__name"><span class="lat">الترقية للمدفوع</span></div><div class="chip__desc">حساب فوترة و٥ دولار رصيد مسبق على الأقل، والترقية للطبقتين الأعلى تلقائي عند ١٠٠ و١٠٠٠ دولار.</div></div><div class="chip"><div class="chip__name"><span class="lat">نشر تطبيق</span></div><div class="chip__desc">فيه بديل مجاني: <span class="lat">Starter Tier</span> بينشر تطبيقين كاملين بدون أي حساب فوترة.</div></div><div class="chip"><div class="chip__name"><span class="lat">دومين مخصص</span></div><div class="chip__desc">مشروع مدفوع بحساب فوترة فعّال، ومش متاح على <span class="lat">Starter Tier</span>.</div></div><div class="chip"><div class="chip__name"><span class="lat">تحقق الحساب</span></div><div class="chip__desc">بعض المشاريع المجانية بتتطلب تحقق بموبايل، والبديل حساب فوترة.</div></div></div>
+  <p class="note">المصادر: billing، aistudio-deploying، custom-domains، google-ai-plans.</p>
+  <div class="quick"><div class="quick__label">خد بالك</div><div class="quick__text">لو المشروع اتحظر من الخطة المجانية، مفتاح جديد في نفس المشروع مش بيحل المشكلة، لأن التقييم على مستوى المشروع.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">07</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التسجيل</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">حساب شخصي ولا حساب شغل؟ الفرق مش شكلي</div>
+  <p class="s-text">الاثنان بيفتحوا AI Studio، لكن الحقوق مختلفة. الحساب الشخصي فيه خطط Google AI وكريدت شهري وحرية كاملة، وحساب الشغل أو الجامعة بيفتح افتراضيًا إلا لو الأدمن قفله، ومفيهوش خطط جوجل الشخصية، وساعات محتاج تفعيل Google Cloud وصلاحيات من الإدارة.</p>
+  <table class="tbl tbl--sm"><tr><th>البند</th><th>حساب شخصي</th><th>حساب شغل أو جامعة</th></tr><tr><td>فتح <span class="lat">AI Studio</span></td><td>بعد قبول الشروط</td><td>افتراضيًا، إلا لو الأدمن قفله</td></tr><tr><td>خطط <span class="lat">AI Pro</span> و<span class="lat">Ultra</span></td><td>متاحة، بحدود أعلى وكريدت</td><td>مش مشمولة</td></tr><tr><td>نشر على <span class="lat">Starter Tier</span></td><td>متاح لو الحساب مؤهل</td><td>غير متاح صريحًا</td></tr><tr><td>المشاريع والمفاتيح</td><td>مباشر</td><td>بعد تفعيل وصلاحيات من الأدمن</td></tr><tr><td>حسابات تعليم</td><td>لا ينطبق</td><td>أقل من ١٨ ممنوع</td></tr></table>
+  <p class="note">المصادر: workspace، google-ai-plans، aistudio-deploying.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">استخدم حسابك الشخصي في الشغل الفردي، وسيب حساب الجهة للحاجات المؤسسية اللي محتاجة موافقة إدارة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">08</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">02</div>
+<div class="divider__inner"><div class="divider__title">الواجهات</div><div class="divider__sub">الشاشة اللي هتشتغل فيها، وقدرة قدرة بالشرح</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">09</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:28.0px;">
+  <div class="s-title">Playground: كل حاجة بتتعمل من شاشة واحدة</div>
+  <p class="s-text">الشاشة فيها اختيار الموديل فوق، وخانة تعليمات النظام، والبرومبت والمحادثة، ولوحة إعدادات التشغيل، وعدّاد التوكنز اللي بيوريك طول البرومبت مقابل أقصى سياق للموديل. وأهم زر فيها اسمه Get code، لأنه بيحوّل اللي ظبطتيه لكود جاهز بلغة مدعومة.</p>
+  <div class="chips"><div class="chip"><div class="chip__name"><span class="lat">System instructions</span></div><div class="chip__desc">شخصية الموديل وأسلوبه وحدوده، وقابلة للتعديل حتى بعد بداية المحادثة.</div></div><div class="chip"><div class="chip__name"><span class="lat">Run settings</span></div><div class="chip__desc">إعدادات الموديل والأمان، وتشغيل الأدوات: مخرجات منظمة، دوال، كود، بحث.</div></div><div class="chip"><div class="chip__name"><span class="lat">Token counter</span></div><div class="chip__desc">كل رسالة سابقة بتدخل في البرومبت، فالمحادثة الطويلة بتقرّبك من الحد.</div></div><div class="chip"><div class="chip__name"><span class="lat">Get code</span></div><div class="chip__desc">أسرع طريق من التجربة للتنفيذ، بيمنعك من إعادة كتابة اللي ظبطتيه.</div></div></div>
+  <p class="note">المصادر: ai-studio-quickstart، troubleshooting.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">ابدأ من Playground، ولما البرومبت يظبط، خد الكود وانقليه للتطبيق. الترتيب ده بيوفر نص الوقت.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">10</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">تعليمات النظام هي اللي بتخلي الرد بصوتك</div>
+  <p class="s-text">خانة System instructions بتحدد شخصية الموديل وأسلوبه وحدوده قبل أي رسالة منك، والردود بتلتزم بيها في كل المحادثة. مثال من التوثيق: تعليمات تخلي الردود أقل من ثلاث فقرات وبنبرة مرحة. الفايدة الحقيقية إنك بتكتبها مرة وتستخدمها كل يوم.</p>
+  <div class="code">إنت مستشار إعلامي بتكتب عربي فصيح مبسط.<br>كل رقم لازم يبقى جنبه مصدره.<br>مفيش مبالغات، ومفيش جمل إنشائية.<br>لو المعلومة مش موجودة، اكتب: مش موجودة.</div>
+  <p class="note">المصدر: ai-studio-quickstart. التعليمات بتتطبق على كل رسالة في المحادثة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">اكتب تعليمات النظام بأسلوبك إنت، مش بأسلوب عام. أربع سطور مضبوطة أحسن من عشرين سطر محفوظين من النت.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">11</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">درجة الإبداع القديمة بقت مش شغالة على الجيل الجديد</div>
+  <p class="s-text">قيم temperature وtop_p وtop_k بتتجاهلها موديلات Gemini 4 و3.6 وما بعدها، وبترجع تحذير، ومستقبلًا هترجع خطأ 400. يعني ضبط «درجة الإبداع» اللي اتعودت عليه مش موجود على الجيل الجديد، والبديل الحقيقي هو صياغة البرومبت وتعليمات النظام.</p>
+  <div class="cols"><div class="col"><div class="col__t">الطريقة القديمة</div><ul class="mini"><li>رفع <span class="lat">temperature</span> لدرجة إبداع أعلى</li><li>نتيجة غير متوقعة على الجيل الجديد</li><li>بتشتغل على الموديلات الأقدم بس</li></ul></div>
+<div class="col col--soft"><div class="col__t">الطريقة اللي بتشتغل</div><ul class="mini"><li>وصف النبرة والممنوع في تعليمات النظام</li><li>أمثلة قصيرة للشكل المطلوب</li><li>تعليمات صريحة لشكل الجداول والقوائم</li></ul></div></div>
+  <p class="note">المصدر: troubleshooting. الموديلات الأقدم لسه بتقرا القيم دي.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو الرد طالع مسطّح، مش الحل إنك تزوّد رقم. الحل إنك تكتب في التعليمات إيه اللي بيميّز أسلوبك، وتدّي مثال واحد.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">12</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">الموديلات: اختر بالشغل مش بالاسم</div>
+  <p class="s-text">مفيش زر رسمي بيقارن موديلين جنب بعض، اللي موجود صفحة Choosing a model اللي بتقارن العمق والسرعة والسعر والوسائط. وكل موديلات Gemini 4 بتشترك في نفس صيغة الطلب، فتقدر تبدّل اسم الموديل على نفس البرومبت وتشوف الفرق بنفسك.</p>
+  <table class="tbl tbl--sm"><tr><th>الموديل</th><th>السرعة</th><th>دخل / خرج للمليون</th><th>مجاني؟</th></tr><tr><td><span class="lat">Gemini 4 Hydrogen</span></td><td>سريع</td><td>1.50 / 7.50$</td><td>نعم، على كل الخطط</td></tr><tr><td><span class="lat">Gemini 4 Neon</span></td><td>متوسط</td><td>3.00 / 15.00$</td><td>لا، مدفوع أو <span class="lat">Pro</span></td></tr><tr><td><span class="lat">Gemini 4 Carbon</span></td><td>متأني</td><td>4.00 / 20.00$</td><td>لا، مدفوع أو <span class="lat">Ultra</span></td></tr><tr><td><span class="lat">Gemini 3.5 Flash-Lite</span></td><td>الأسرع</td><td>0.30 / 2.50$</td><td>نعم، على المجاني</td></tr></table>
+  <p class="note">المصدر: choosing-a-model وpricing. كل موديلات Gemini 4 بنافذة مليون توكن وأدوات مدمجة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">للشغل اليومي: Hydrogen للكتابة والتحليل، وFlash-Lite للردود السريعة والتصنيف. Carbon للتفكير العميق لما الموضوع يستاهل.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">13</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">رفع الملفات: قاعدة واحدة بتحل الاختيار</div>
+  <p class="s-text">فيه طريقتين: تحميل مباشر جوه الطلب للملفات الصغيرة، أو Files API للملفات الكبيرة والمتكررة. القاعدة العملية اللي بتوفر وقت: أي طلب إجمالي أكبر من ١٠٠ ميجا، أو ملف هتستخدميه أكتر من مرة، يروح على Files API.</p>
+  <table class="tbl tbl--sm"><tr><th>الطريقة</th><th>أقصى حجم</th><th>إمتى تستخدمها</th></tr><tr><td><span class="lat">Files API</span></td><td>٢ جيجا مجاني، ٢٠ مدفوع</td><td>فيديو أطول من ١٠ دقايق، أو ملف متكرر</td></tr><tr><td>بيانات جوه الطلب</td><td>أقل من ١٠٠ ميجا</td><td>ملف صغير لمرة واحدة</td></tr><tr><td><span class="lat">PDF</span></td><td>٥٠ ميجا للملف</td><td>تقارير وعقود وأبحاث</td></tr><tr><td>رابط يوتيوب عام</td><td>بدون تحميل</td><td>تحليل فيديو موجود أونلاين</td></tr></table>
+  <p class="note">المصادر: files، video-understanding.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو الملف هيترفع مرة واحدة وعايز نتيجة بسرعة، ارفعيه جوه الطلب. لو هترجع له أكتر من مرة، Files API هو الأوفر.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">14</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">تحليل الفيديو الطويل: من ساعات مشاهدة لملخص واقتباسات</div>
+  <p class="s-text">الموديل بيشوف الفيديو ويوصف مشاهده ويستخرج معلومات منه، ويشاور على لحظة زمنية محددة. ده اللي يخليه مفيد في الإعلام: تلخيص محاضرة أو بث، أو استخراج تصريحات من تسجيل طويل، أو تفتيش عن لحظة اتكلم فيها شخص عن موضوع معين.</p>
+  <div class="flow"><div class="node"><div class="node__name">YouTube</div><div class="node__desc">لينك عام بدون تنزيل</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">Files API</div><div class="node__desc">ملف عندك أو تسجيل</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">Prompt</div><div class="node__desc">٣ مخرجات في طلب واحد</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">Output</div><div class="node__desc">ملخص واقتباسات بطوابع</div></div></div>
+  <p class="note">المصدر: video-understanding. الفيديو الطويل بيستهلك توكنز أكتر، فحدد نطاق زمني.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">اطلب تلات حاجات في طلب واحد: ملخص في ١٠ نقط، وأهم ٥ اقتباسات بالطابع الزمني، وقائمة الأسماء والأرقام. بعدها اطلب التفتيش.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">15</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">التفريغ الصوتي: الرقم الوحيد اللي جوجل نشرته بالكامل</div>
+  <p class="s-text">موديل التفريغ الرسمي اسمه Gemini Transcribe 1، وده أنفع حاجة في شغل صحفي، لأن أرقامه منشورة مش تخمين: ٨ ساعات في الملف الواحد، و٩٣ لغة، وطوابع زمنية على مستوى الكلمة، وفصل لحد ٨ متحدثين، ومفردات مخصصة لحد ١٠٠٠ مصطلح.</p>
+  <table class="tbl tbl--sm"><tr><th>البند</th><th>الرقم الرسمي</th></tr><tr><td>طول التسجيل</td><td>حتى ٨ ساعات في الملف</td></tr><tr><td>اللغات</td><td>حتى ٩٣ لغة</td></tr><tr><td>المتحدثين</td><td>فصل حتى ٨ متحدثين</td></tr><tr><td>السعر التقديري</td><td>حوالي 0.0032$ للدقيقة، أي 0.19$ للساعة</td></tr><tr><td>الحد المجاني</td><td>٣٠ طلب/دقيقة، ٣٠٠ طلب/يوم</td></tr></table>
+  <p class="note">المصادر: transcribe، pricing، rate-limits.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">املأ المفردات المخصصة بأسماء الأشخاص والأماكن قبل التفريغ، عشان الأسماء تطلع صح من أول مرة بدل تصحيح يدوي لكل اسم.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">16</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:31.5px;">
+  <div class="s-title">الصور: Nano Banana، وأهم حاجة إنها مدفوعة</div>
+  <p class="s-text">Nano Banana اسم قدرات جوجل لتوليد الصور، وأحدث موديل فيه بيدي شفافية أصلية وخروج طبقات، ودقة من 1K لـ8K، ومعاه بحث جوجل مربوط. وكل الصور المولدة فيها علامة SynthID المائية، يعني مصدرها معروف ومش مخفي.</p>
+  <div class="chips"><div class="chip"><div class="chip__name">توليد من نص</div><div class="chip__desc">غلاف أو خلفية أو مشهد، بوصف بصري دقيق: الإضاءة والزاوية واللون والمقاس.</div></div><div class="chip"><div class="chip__name">تحرير صورة موجودة</div><div class="chip__desc">إضافة أو حذف عنصر أو تغيير ستايل، من غير ما تعمل الصورة من الأول.</div></div><div class="chip"><div class="chip__name">تحرير على جولات</div><div class="chip__desc">تعديلات متتالية مع الحفاظ على ثبات الشخصية والهوية.</div></div></div>
+  <p class="note">المصادر: image-generation، pricing.</p>
+  <div class="quick"><div class="quick__label">خد بالك</div><div class="quick__text">توليد الصور على Nano Banana 3 مش متاح مجانًا أصلًا. ابدأ مجاني في الكتابة والتحليل، واستخدم الصور لما تحتاجها فعلًا.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">17</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">Live API: اتصال مستمر، مش طلب ورد</div>
+  <p class="s-text">Live API واجهة اتصال مستمر بالصوت والفيديو في الوقت الحقيقي، منها موديل Gemini 4 Live بأكتر من ٢٠٠٠ صوت، وموديل ترجمة فورية كلام لكلام بأكتر من ٧٠ لغة بيبدأ في أقل من ثانيتين. الاستخدام الواقعي: مساعد صوتي، أو ترجمة مباشرة، أو تجربة تفاعلية جوه تطبيق.</p>
+  <div class="cols"><div class="col"><div class="col__t">إمتى تفكر فيها</div><ul class="mini"><li>تطبيق بيتكلم مع المستخدم بصوته</li><li>ترجمة مباشرة في حدث أو بث</li><li>تجربة تفاعلية جوه تطبيق</li><li>الحد المجاني: ٦٥ ألف توكن/دقيقة</li></ul></div>
+<div class="col col--soft"><div class="col__t">إمتى مش وقته</div><ul class="mini"><li>لو المطلوب نص فقط، Playground أوفر</li><li>لو التسجيل مسجل عندك، التفريغ أدق</li><li>محتاجة سيرفر بيفضل متصل</li><li>مش أول حاجة تتعلمها</li></ul></div></div>
+  <p class="note">المصادر: live، models، pricing.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">ابدأ من التفريغ وتحليل الفيديو، وبعدها فكر في الصوت اللحظي. الأدوات اللي بتوفر وقت مش اللي بتصوّر.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">18</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">البحث المربوط: أهم ميزة لشغل الإعلام</div>
+  <p class="s-text">لما فعّل Google Search المربوط، الموديل بيدور في ويب حقيقي ويرجّع اقتباسات مربوطة بروابط المصادر، بدل ما يعتمد على ذاكرته. جوجل بتقول إنها شغالة مع كل اللغات المتاحة، وبترجّع كمان خطوات البحث نفسها، يعني تقدر تراجع الطريق.</p>
+  <table class="tbl tbl--sm"><tr><th>البند</th><th>الرقم</th></tr><tr><td>الحد المجاني</td><td>١٥٠٠ طلب بحث في اليوم لكل مشروع، على Gemini 3 وأحدث</td></tr><tr><td>السعر على المدفوع</td><td>٥٠٠٠ طلب شهريًا مجانًا، وبعدها ١٤$ لكل ١٠٠٠ طلب</td></tr><tr><td>قيد الشروط</td><td>نتائج البحث مش مسموح تتخزن ولا تتعاد في أرشيف أو قاعدة بيانات</td></tr></table>
+  <p class="note">المصادر: grounding، pricing، والشروط الإضافية.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">أي رقم في شغل منشور لازم يبقى جنبه مصدره. لو المصدر مش ظاهر، الجملة دي مسودة مش معلومة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">19</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">المخرجات المنظمة واستدعاء الدوال: من كلام لبيانات</div>
+  <p class="s-text">المخرجات المنظمة معناها إنك بتحدد شكل JSON مطلوب، والموديل بيرد بنفس الشكل بالظبط، وده اللي يخلي استخراج البيانات من نص أو تحويل أخبار لجدول حاجة متكررة مش يدوية. واستدعاء الدوال بيخلي الموديل ينفذ أفعال حقيقية عن طريق أدواتك: يجيب بيانات، أو يعمل حدث في تقويم، أو يبعت طلب لواجهة تانية.</p>
+  <div class="cols"><div class="col"><div class="col__t">المخرجات المنظمة</div><ul class="mini"><li>تصنيف محتوى حسب قواعدك</li><li>استخراج أسماء وتواريخ وأرقام</li><li>تحويل خبر لمنشور بجدول ثابت</li><li>تصدير لملف أو قاعدة بيانات</li></ul></div>
+<div class="col col--soft"><div class="col__t">استدعاء الدوال</div><ul class="mini"><li>الموديل بينادي أداة عندك</li><li>تحديث تقويم أو نظام</li><li>طلب من واجهة تانية</li><li>مسؤوليتك إنك تأكد الفعل قبل التنفيذ</li></ul></div></div>
+  <p class="note">المصادر: structured-output، function-calling.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو المطلوب شكل ثابت بيتكرر، خليها مخرجات منظمة من الأول، بدل ما تصلح الشكل بعينك كل مرة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">20</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">الأدوات المدمجة: إيه اللي بيشتغل جوه الموديل نفسه</div>
+  <p class="s-text">فيه فرق بين إن الأداة تكون جوه الموديل، وإن تكون خدمة جنبه. الأدوات المدمجة دي اللي الموديل بيشغّلها في نفس الطلب، وكل واحدة ليها حد وملاحظة لازم تعرفها قبل ما تبني عليها شغل متكرر.</p>
+  <table class="tbl tbl--sm"><tr><th>الأداة</th><th>بتعمل إيه</th><th>ملاحظة</th></tr><tr><td>Google Search</td><td>بحث في الويب باستشهادات</td><td>حد ١٥٠٠ طلب يوميًا</td></tr><tr><td>Maps</td><td>بيانات أماكن ومواقع</td><td>٥٠٠٠ طلب شهريًا على المدفوع</td></tr><tr><td>Code execution</td><td>يكتب بايثون وينفذه ويصححه</td><td>بايثون فقط</td></tr><tr><td>File Search</td><td>فهرسة ملفاتك وبحث دلالي</td><td>الصوت والفيديو مش مدعومين</td></tr><tr><td>URL Context</td><td>يقرا صفحات محددة بلينك</td><td>مناسب للتقارير</td></tr><tr><td>Computer Use</td><td>يتحكم في واجهة متصفح</td><td>المسؤولية عليك</td></tr></table>
+  <p class="note">المصادر: tools، code-execution، file-search، والشروط.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو محتاج الموديل يقرا صفحة معينة، URL Context أنضف من نسخ ولصق المحتوى. ولو محتاج يفتش في أرشيفك، File Search هو الأداة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">21</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:32.5px;">
+  <div class="s-title">الكاش والمستندات الطويلة: توفير حقيقي في الفلوس والوقت</div>
+  <p class="s-text">لو بتبعت نفس التعليمات أو نفس المستند كل مرة، التخزين المؤقت بيوفر لحد ٩٥٪ من تكلفة التوكنز الداخلة على موديلات Gemini 4، والحد الأدنى للتفعيل ٤٠٩٦ توكن. ومن ١٢ يناير ٢٠٢٧ كتابة الكاش هتبقى بتكلفة ١.٢٥ ضعف سعر الدخل، فالحسبة بتتغير بعد التاريخ ده.</p>
+  <ul class="blist"><li>المستندات: <span class="lat">PDF</span> وWord وPowerPoint وExcel، لحد ١٠٠٠ صفحة <span class="lat">PDF</span> أو ٢٠٠٠ صفحة أو شريحة Office.</li><li>التضمينات: موديل <span class="lat">gemini-embedding-2</span> بيحوّل نص وصورة وصوت لمتجه واحد، لأكتر من ١٠٠ لغة.</li><li>السياق: مليون توكن على موديلات Gemini 4، يعني كتاب كامل أو أرشيف أخبار في طلب واحد.</li></ul>
+  <p class="note">المصادر: caching، embeddings، document-processing، long-context.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو بترجع لنفس المستند كل يوم، الكاش بيوفر فلوس. لو بتفتح ملف جديد كل مرة، الكاش مش هيفيدك.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">22</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الواجهات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:32.0px;">
+  <div class="s-title">الوكلاء: من قالب جاهز لوكيل شغال</div>
+  <p class="s-text">جوه AI Studio فيه مساحة لتجربة وكلاء مُدارين من قوالب جاهزة بدون كود، ولوحة لإدارة الوكلاء بعد النشر: تعديل التعليمات والأدوات، ومشغلات مجدولة أو Webhook، وتتبع كل تشغيل خطوة بخطوة، واستعراض الملفات، ومراجعة الشبكة والأوراق السرية. الأدوات المتاحة للوكيل: بحث جوجل، وURL Context، وتشغيل كود، وأدوات ملفات.</p>
+  <div class="chips"><div class="chip"><div class="chip__name">قالب جاهز</div><div class="chip__desc">تبدأ من وكيل معمول، وتغيّر التعليمات والأدوات بس.</div></div><div class="chip"><div class="chip__name">مشغّل مجدول</div><div class="chip__desc">الوكيل بيشتغل في ميعاد، من غير ما تفتح حاجة.</div></div><div class="chip"><div class="chip__name">تتبع التشغيل</div><div class="chip__desc">كل خطوة ظاهرة، فتقدر تعرف فين اتخذ قرار غلط.</div></div></div>
+  <p class="note">المصدر: aistudio-agents.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">ده المسار اللي بتتحول فيه فكرة «النظام الإعلامي» من ملف إكسل لتطبيق بيشتغل لوحده. بس ابدأ بوكيل واحد وناتج واحد.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">23</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">03</div>
+<div class="divider__inner"><div class="divider__title">التطبيقات</div><div class="divider__sub">من وصف بالكلام لتطبيق بلينك تسيبيه لحد</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">24</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التطبيقات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">Build mode بيبني تطبيق كامل، مش صفحة تجربة</div>
+  <p class="s-text">Build بيطلع تطبيقات ويب كاملة بواجهة React وسيرفر Node.js، أو تطبيقات أندرويد أصلية بـKotlin وJetpack Compose، وكل ده من وصف بالكلام. الوكيل اللي وراه اسمه Antigravity Agent، وبيدير ملفات متعددة، ويفهم السياق، ويتحقق من التعديلات قبل ما يسلمها.</p>
+  <div class="flow"><div class="node"><div class="node__name">وصف</div><div class="node__desc">تكتب التطبيق بيعمل إيه</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">بناء</div><div class="node__desc">الوكيل بيكتب الملفات</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">تجربة</div><div class="node__desc">تفتح النسخة وتجربها</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">نشر</div><div class="node__desc">لينك أو دومين</div></div></div>
+  <p class="note">المصادر: aistudio-build-mode، aistudio-fullstack.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو مش قادر توصف التطبيق في ٥ سطور، فهو كبير على أول محاولة. صغّريه لحد ما يبقى وظيفة واحدة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">25</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التطبيقات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:28.0px;">
+  <div class="s-title">اللي بيخلي التطبيق حقيقي مش ديمو</div>
+  <p class="s-text">الفرق بين تطبيق بيلعب وتطبيق بيشتغل هو السيرفر والبيانات والصلاحيات. Build بيديك الأربعة من الأول: سيرفر Node.js، وSecrets للمفاتيح، وقاعدة بيانات، وربط بواجهات جوجل. وبعدها بيتحول من صفحة بتتجرب لخدمة بتستخدم.</p>
+  <div class="chips"><div class="chip"><div class="chip__name"><span class="lat">Node.js + npm</span></div><div class="chip__desc">التطبيق بيستدعي خدمات ويستخدم مكتبات ويحتفظ بمنطق محمي.</div></div><div class="chip"><div class="chip__name"><span class="lat">Secrets</span></div><div class="chip__desc">مفاتيحك بتتخزن في السيرفر، ومش بتظهر في المتصفح ولا للمستخدم.</div></div><div class="chip"><div class="chip__name"><span class="lat">Firebase</span></div><div class="chip__desc">قاعدة بيانات Firestore وتسجيل دخول بحساب جوجل، والوكيل بيكتب الإعداد.</div></div><div class="chip"><div class="chip__name"><span class="lat">Workspace APIs</span></div><div class="chip__desc">Gmail وSheets وDocs وDrive وCalendar، والـOAuth بيتظبط تلقائي.</div></div><div class="chip"><div class="chip__name"><span class="lat">GitHub sync</span></div><div class="chip__desc">سحب ودفع الكود بين AI Studio ومستودعك، أو تنزيل ZIP.</div></div></div>
+  <p class="note">المصادر: aistudio-build-mode، aistudio-fullstack.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">أول تطبيق: وظيفة واحدة، بيانات بسيطة، ومستخدم واحد هو إنت. التوسع بييجي بعد ما يشتغل.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">26</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التطبيقات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">النشر: أربع طرق، وواحدة منهم مجانية بالكامل</div>
+  <p class="s-text">التطبيق خاص افتراضيًا. المشاركة بلينك بتخلي اللي عنده اللينك يستخدمه ويشوف الكود ويعمل نسخة خاصة بيه، واستهلاك الـAPI بيتحسب على حدودك إنت. النشر على Cloud Run بيديك لينك عام شغال، والمفتاح بيتحط في بيئة السيرفر بأمان.</p>
+  <table class="tbl tbl--sm"><tr><th>الطريقة</th><th>بتطلع إيه</th><th>التكلفة</th></tr><tr><td>مشاركة بلينك</td><td>اللي عنده اللينك يستخدمه ويشوف الكود</td><td>بيستهلك حدودك</td></tr><tr><td><span class="lat">Starter Tier</span></td><td>تطبيقين كاملين بدون فوترة</td><td>مجاني</td></tr><tr><td><span class="lat">Cloud Run</span></td><td>لينك عام شغال</td><td>مدفوع</td></tr><tr><td>دومين مخصص</td><td>دومينك بشهادة SSL تلقائية</td><td>مشروع مدفوع</td></tr></table>
+  <p class="note">المصادر: aistudio-deploying، custom-domains، build-mode.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو هتشارك تطبيق مع ناس، افهم الأول إن كل استخدام بيخصم من حدودك. ابدأ بمستخدم واحد، وقيس بعدها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">27</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">التطبيقات</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">Firebase Studio بتتقفل، فمتبدأش منها</div>
+  <p class="s-text">Firebase Studio كانت بيئة تطوير كاملة في السحابة، والتسجيل الجديد وإنشاء المساحات متوقف من ٢٢ يونيو ٢٠٢٦، والإغلاق الكامل ٢٢ مارس ٢٠٢٧، والبديل الموصى به هو AI Studio أو Antigravity. يعني أي خطة مبنية عليها بتبوظ خلال شهور.</p>
+  <table class="tbl tbl--sm"><tr><th>المنصة</th><th>لمين</th><th>القرار</th></tr><tr><td>AI Studio Build</td><td>فرد عايز تطبيق بسرعة بلينك شغال</td><td>ابدأ من هنا</td></tr><tr><td>Firebase Studio</td><td>مطور عايز بيئة كاملة في السحابة</td><td>بتتقفل، متبدأش</td></tr><tr><td>Vertex AI</td><td>شركة عندها حوكمة وامتثال</td><td>لما يبقى فيه فريق</td></tr></table>
+  <p class="note">المصادر: firebase.google.com/docs/studio، Vertex AI overview.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">القاعدة: ابنِ على حاجة جوجل نفسها بتقول إنها مستمرة، مش على حاجة في طريقها للإغلاق.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">28</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">04</div>
+<div class="divider__inner"><div class="divider__title">المفتاح</div><div class="divider__sub">اللي بيفتح لك كل حاجة، واللي لو اتسرّب بيكلّفك</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">29</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">المفتاح</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:32.0px;">
+  <div class="s-title">إصدار المفتاح: صفحة واحدة وأربع خطوات</div>
+  <p class="s-text">المفتاح بيطلع من صفحة API Keys في اللوحة، وكل مفتاح مربوط بمشروع Google Cloud، والمشروع هو اللي بيحدد الفوترة والصلاحيات والحدود. ولو أول مرة، المفتاح موجود تلقائي مع المشروع الافتراضي، ومش محتاج تعمل حاجة.</p>
+  <div class="steps"><div class="step"><div class="step__n">١</div><div class="step__t">افتح صفحة <span class="lat">API Keys</span> من اللوحة.</div></div><div class="step"><div class="step__n">٢</div><div class="step__t">اختر المشروع اللي المفتاح هيتحسب عليه.</div></div><div class="step"><div class="step__n">٣</div><div class="step__t">اضغط <span class="lat">Create API key</span> لو محتاج مفتاح جديد.</div></div><div class="step"><div class="step__n">٤</div><div class="step__t">لو الزر مش شغال، صلاحياتك ناقصة، وأقرب حل منح دور <span class="lat">Project Editor</span>.</div></div></div>
+  <p class="note">المصدر: ai.google.dev/gemini-api/docs/api-key.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">المفتاح مش سر شخصي، ده سر مشروع. لو اشتغلت على مشروعين، خلي لكل واحد مفتاحه، عشان تعرف الاستهلاك جاي منين.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">30</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">المفتاح</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">نوعين من المفاتيح، والتغيير بدأ خلاص</div>
+  <p class="s-text">المفتاح القياسي بيربط الطلب بمشروع للفوترة والحدود، لكنه مش بيعرّف مين اللي بيستخدمه، والمفاتيح غير المقيّدة بترفضها الخدمة. مفتاح التفويض مربوط بحساب خدمة في Google Cloud، وبيشتغل بهوية الحساب ده، ومحدود بواجهة Gemini API افتراضيًا، وفيه إيقاف سريع للمفاتيح المسربة.</p>
+  <table class="tbl tbl--sm"><tr><th>النوع</th><th>إيه هو</th><th>الوضع الحالي</th></tr><tr><td>مفتاح قياسي</td><td>بيربط الطلب بمشروع، مش بيعرّف المستخدم</td><td>غير المقيّد بيترفض</td></tr><tr><td>مفتاح تفويض</td><td>مربوط بحساب خدمة، وليه إيقاف سريع</td><td>الافتراضي لكل مفتاح جديد</td></tr></table>
+  <p class="note">المصدر: api-key.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">من ٢٨ مايو ٢٠٢٦، كل مفتاح جديد بيتعمل في AI Studio بيطلع مفتاح تفويض تلقائي. لو عندك مفاتيح قديمة، دي فرصة تراجعها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">31</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">المفتاح</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">المفتاح بيتحط فين، وإمتى بيبقى خطر</div>
+  <p class="s-text">مكان المفتاح بيتحدد بنوع الحاجة اللي بتستخدميه فيها. القاعدة الثابتة إنه مايظهرش للمستخدم ولا في كود بيوصل للمتصفح، ولما تحتاج حاجة من الواجهة، الحل سيرفر وسيط بيحمل المفتاح بدالك.</p>
+  <table class="tbl tbl--sm"><tr><th>المكان</th><th>الطريقة</th></tr><tr><td>جهازك أو سيرفرك</td><td>متغير بيئة <span class="lat">GEMINI_API_KEY</span> أو <span class="lat">GOOGLE_API_KEY</span></td></tr><tr><td>تطبيق في Build</td><td>بيتحط تلقائي كسر في السيرفر، وتشوفيه من Secrets</td></tr><tr><td>تطبيق أندرويد</td><td>Firebase AI Logic وApp Check بدل مفتاح خام</td></tr><tr><td><span class="lat">n8n</span></td><td>بيانات الاعتماد الخاصة بعقدة Google Gemini</td></tr><tr><td><span class="lat">Apps Script</span></td><td>خصائص السكربت، أو خدمة Vertex AI الرسمية</td></tr><tr><td>إنتاج جدي</td><td>Secret Manager مع تنبيهات فوترة</td></tr></table>
+  <p class="note">المصدر: api-key، aistudio-build-mode.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو المفتاح لازم يبقى في مكان المستخدم يقدر يشوفه، يبقى التصميم غلط من الأول، مش المفتاح.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">32</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">المفتاح</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">أربع ممنوعات، وخطة لو حصلت</div>
+  <p class="s-text">المفتاح لو اتسرّب، التكلفة مش على جوجل، عليك إنت. والتسريب مش بيحصل بحادثة درامية، بيحصل بمفتاح في مستودع كود، أو في كود واجهة، أو في صورة شات، أو في ملف عام.</p>
+  <ul class="blist"><li>ممنوع في مستودع كود زي <span class="lat">Git</span>، حتى لو المستودع خاص.</li><li>ممنوع في كود الواجهة الأمامية أو تطبيق موبايل، لأنه بيتستخرج بسهولة.</li><li>ممنوع في شات أو صورة أو ملف عام، ولو لمحة.</li><li>ممنوع تسيب مفتاح غير مقيّد، لأن الخدمة بترفضه أصلًا.</li></ul>
+  <p class="note">المصدر: api-key. المفاتيح غير المقيّدة بترفضها الخدمة من الأصل.</p>
+  <div class="quick"><div class="quick__label">لو حصل</div><div class="quick__text">خطة التسريب في أربع خطوات: مفتاح بديل، نشر بالمفتاح الجديد، تعطيل القديم بعد التأكد، ثم مراجعة الاستخدام والفوترة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">33</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">05</div>
+<div class="divider__inner"><div class="divider__title">الحدود المجانية</div><div class="divider__sub">إيه اللي مجاني فعلًا، وإيه اللي جوجل مش ناشراه</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">34</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الحدود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">مش كل موديل مجاني، والفرق كبير</div>
+  <p class="s-text">الطبقة المجانية بتديك وصول لبعض الموديلات بحدود معدل محددة، ومش كل موديل موجود فيها. الجدول ده من صفحة الأسعار الرسمية، عمود الطبقة المجانية، وده اللي يحدد إيه اللي تقدر تبدأ بيه من غير فلوس.</p>
+  <table class="tbl tbl--sm"><tr><th>الموديل</th><th>على المجاني</th><th>ملاحظة</th></tr><tr><td><span class="lat">Gemini 4 Hydrogen</span></td><td>مجاني</td><td>أقوى موديل متاح مجانًا</td></tr><tr><td><span class="lat">Gemini 3.5 Flash-Lite</span></td><td>مجاني</td><td>الأسرع والأرخص</td></tr><tr><td><span class="lat">Gemini 4 Neon</span></td><td>غير متاح</td><td>مدفوع أو خطة <span class="lat">AI Pro</span></td></tr><tr><td><span class="lat">Gemini 4 Carbon</span></td><td>غير متاح</td><td>مدفوع أو خطة <span class="lat">AI Ultra</span></td></tr><tr><td><span class="lat">Nano Banana 3</span></td><td>غير متاح</td><td>توليد الصور مش مدعوم مجانًا</td></tr><tr><td><span class="lat">Gemini Transcribe 1</span></td><td>متاح بحدود</td><td>٣٠ طلب/دقيقة و٣٠٠ يوميًا</td></tr></table>
+  <p class="note">المصادر: pricing، rate-limits.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">خطة الشغل المجانية: Hydrogen للكتابة والتحليل، وFlash-Lite للسرعة، وTranscribe للتفريغ. الصور والفيديو مؤجلين لحد ما تحتاجهم.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">35</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الحدود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">الأرقام المنشورة رسميًا، والباقي مش منشور</div>
+  <p class="s-text">جوجل بتنشر أرقام صريحة لبعض الموديلات فقط. أما الموديلات النصية العامة، فالتوثيق بيقول حرفيًا إن الحدود بتعتمد على عوامل منها طبقة الاستخدام، وإنك تشوف حدودك الفعلية في لوحة AI Studio. يعني مفيش جدول ثابت تقدر تعتمد عليه للأبد.</p>
+  <table class="tbl tbl--sm"><tr><th>البند</th><th>الرقم الرسمي</th></tr><tr><td><span class="lat">Transcribe 1</span> مجاني</td><td>٣٠ طلب/دقيقة، ١٠٠ ألف توكن/دقيقة، ٣٠٠ طلب/يوم</td></tr><tr><td><span class="lat">Transcribe 1</span> مدفوع</td><td>١٥٠ طلب/دقيقة، مليون توكن/دقيقة، ١٥٠٠ طلب/يوم</td></tr><tr><td>بحث جوجل المربوط</td><td>١٥٠٠ طلب في اليوم لكل مشروع</td></tr><tr><td>سقف الصرف المدفوع</td><td>١٠$ كل ١٠ دقايق في <span class="lat">Tier 1</span></td></tr><tr><td><span class="lat">Batch API</span></td><td>١٠٠ طلب متزامن، ملف دخل حتى ٢ جيجا</td></tr></table>
+  <p class="note">المصدر: rate-limits. الأرقام المنشورة هي دي بس.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">أي رقم حد مجاني تشوفيه في فيديو أو مدونة لموديل نصي، اعتريه قديم لحد ما تشوفيه في لوحتك إنت.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">36</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الحدود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">اللي بيتحاسب عليه في المدفوع أكتر من اللي بتشوفيه</div>
+  <p class="s-text">في الطبقة المدفوعة، الحساب مش على كلام الرد بس. كل توكن بيتعالج بيتحسب، بما فيه توكنز التفكير الداخلي اللي مش ظاهرة في الرد، وتعليمات الأدوات وتعريفات الدوال بتتحسب لما تستخدم البحث المربوط.</p>
+  <ul class="blist"><li>كل استعلام بحث بيتحسب لوحده، والطلب الواحد ممكن يعمل أكتر من استعلام.</li><li>الصور بتتحسب بعددها ودقتها، والفيديو بعدد التوكنز لكل ثانية.</li><li>كتابة الكاش هتبقى بتكلفة ١.٢٥ ضعف من ١٢ يناير ٢٠٢٧.</li><li>موديلات Gemini 3.x بتفكر افتراضيًا، فبتاكل توكنز أكتر من غير ما تحس.</li></ul>
+  <p class="note">المصادر: pricing، caching، troubleshooting.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو الميزانية محدودة، حدد سقف صرف شهري من صفحة Spend. السقف بيوقف الطلبات المدفوعة عند الرقم اللي تختاريه.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">37</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الحدود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">خطط Google AI: الفرق بين المجاني وPro وUltra</div>
+  <p class="s-text">الخطط دي بتزود حدودك جوه AI Studio وبيديك كريدت شهري يتصرف على مفاتيح API مدفوعة. وكلها لحسابات جوجل الشخصية بس، ومش داخلة في Workspace. والكريدت بيتاخد قبل الرصيد المدفوع، وكل منحة شهرية صالحة ١٢ شهر.</p>
+  <table class="tbl tbl--sm"><tr><th>الخطة</th><th>حدود الاستخدام</th><th>الموديلات</th><th>كريدت شهري</th></tr><tr><td>Free</td><td>حد بسيط</td><td>الأساسي، ومنه Hydrogen</td><td>لا يوجد</td></tr><tr><td><span class="lat">AI Pro</span></td><td>حد أعلى</td><td>Neon وNano Banana 3</td><td>١٠$</td></tr><tr><td><span class="lat">AI Ultra</span></td><td>أعلى حد</td><td>أقوى الموديلات ومنها Carbon</td><td>٤٠$ أو ١٠٠$</td></tr></table>
+  <p class="note">المصدر: google-ai-plans.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الوكلاء زي Deep Research وAntigravity مش مشمولين في اشتراك الخطة، ومحتاجين مفتاح مدفوع. دي تفصيلة بتغيّر الحسبة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">38</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الحدود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:31.5px;">
+  <div class="s-title">إزاي تعرف حدودك الحقيقية دلوقتي</div>
+  <p class="s-text">الحدود بتتغير، والرقم الثابت الوحيد هو اللي في لوحتك. فيه أربع شاشات بتجاوب على السؤال ده، وكل واحدة منهم بتقولك حاجة مختلفة، فمش كلهم بديل لبعض.</p>
+  <div class="chips"><div class="chip"><div class="chip__name"><span class="lat">Dashboard > Usage</span></div><div class="chip__desc">استهلاكك لكل مشروع وكل مفتاح، وده اللي بيكشف الاستهلاك الغريب.</div></div><div class="chip"><div class="chip__name"><span class="lat">Rate limits</span></div><div class="chip__desc">الحدود الفعلية لمشروعك دلوقتي، مش تقديرات.</div></div><div class="chip"><div class="chip__name"><span class="lat">Spend</span></div><div class="chip__desc">سقف شهري بيوقف الطلبات المدفوعة عند رقم تختاريه.</div></div><div class="chip"><div class="chip__name"><span class="lat">Billing</span></div><div class="chip__desc">رصيد الكريدت وتواريخ انتهائه، والرصيد المدفوع.</div></div></div>
+  <p class="note">المصادر: google-ai-plans، billing، rate-limits.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">افتح Usage مرة كل أسبوع. عشر دقايق مراجعة بيمنعوا فاتورة مش متوقعة في آخر الشهر.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">39</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">06</div>
+<div class="divider__inner"><div class="divider__title">الربط</div><div class="divider__sub">إيه اللي يتربط بإيه، وإمتى تحتاج كود</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">40</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الربط</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:32.5px;">
+  <div class="s-title">الربط من داخل Build: أسهل طريق، وبدون إعداد</div>
+  <p class="s-text">لو عايز تطبيق صغير بيدخل على Sheets أو Gmail أو Drive ببياناتك، الطريق الرسمي الأسهل هو من داخل Build. بتفتح لوحة Integrations في الشريط الجانبي، بتفعّل التطبيق، وAI Studio بيعمل تلات حاجات تلقائي: يوصّل واجهة جوجل، ويكتب كود السيرفر، ويضيف تسجيل دخول بحساب جوجل عشان كل مستخدم يسمح بالوصول لبياناته هو.</p>
+  <div class="chips"><div class="chip"><div class="chip__name">التطبيقات المدعومة</div><div class="chip__desc">Calendar، Chat، Docs، Drive، Forms، Gmail، Keep، Meet، Contacts، Sheets، Slides، Tasks.</div></div><div class="chip"><div class="chip__name">الفايدة</div><div class="chip__desc">من غير إعداد OAuth ولا مشروع كلاود، ومفيش مفتاح بيظهر للمستخدم.</div></div></div>
+  <p class="note">المصدر: aistudio-fullstack.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">مثال من التوثيق: أداة تاخد مستند جوجل وتطلع منه عرض خمس شرائح، أو تطبيق يقرا تقويمك ويكتب مسودات إيميلات تجهيز لكل اجتماع.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">41</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الربط</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:32.0px;">
+  <div class="s-title">Apps Script وn8n: مسارين مختلفين تمامًا</div>
+  <p class="s-text">خلط المسارين هو أكتر حاجة بتلخبط الناس. Apps Script بيشتغل جوه ملف Sheets أو Docs موجود عندك، وn8n بيشتغل كسلسلة خطوات بين أدوات مختلفة. الأول لمكان شغلك الحالي، والتاني لتدفق بيعدي على أكتر من أداة.</p>
+  <div class="cols"><div class="col"><div class="col__t">Apps Script</div><ul class="mini"><li>لوحة Gemini في المحرر بتكتب وتصحح الكود</li><li>شرطها ترخيص معين والأدمن يفعّل الميزة</li><li>استدعاء الواجهة بمفتاح في خصائص السكربت</li><li>الأنسب: ملف Sheets يجيب ملخص لكل صف</li></ul></div>
+<div class="col col--soft"><div class="col__t">n8n</div><ul class="mini"><li>عقدة رسمية اسمها Google Gemini بمفتاحك</li><li>سحب وإفلات، بدون كود</li><li>تفريغ صوت، تحليل مستند وصورة وفيديو</li><li>الأنسب: سلسلة بتعدي على أكتر من أداة</li></ul></div></div>
+  <p class="note">المصادر: developers.google.com/apps-script/guides/gemini، docs.n8n.io.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو الحاجة جوه ملف واحد عندك، Apps Script. لو الحاجة بتعدي على إيميل وجدول وتليجرام، n8n.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">42</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الربط</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">تلات أدوات، وتلات أدوار مختلفة</div>
+  <p class="s-text">التلاتة بيتبني عليهم، بس كل واحد فيهم بيحل مشكلة تانية. Colab بيئة بايثون في المتصفح للتحليل والتجربة، وFirebase طبقة بيانات ودخول لتطبيقك، وWorkspace Studio أتمتة بدون كود بين أدوات جوجل.</p>
+  <ul class="blist"><li>Colab: الربط بمكتبة <span class="lat">google-genai</span> الرسمية، وقيود المنطقة بتتطبق على مكان تشغيل النسخة مش مكانك.</li><li>Firebase: مش بديل لـAI Studio، هو الطبقة اللي بتضيف قاعدة بيانات وتسجيل دخول لتطبيقك.</li><li>Workspace Studio: حسابات عمل ومدارس بإصدارات محددة، والشخصي عبر Experiments فقط.</li></ul>
+  <p class="note">المصادر: libraries، available-regions، Workspace Studio help.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو مش عارف تختار: Firebase لو عندك تطبيق، وColab لو عندك تحليل بيانات، وWorkspace Studio لو عندك حساب شغل مؤهل.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">43</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">الربط</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">جدول القرار السريع: عايز تعمل إيه، تروح فين</div>
+  <p class="s-text">ده الجدول اللي ترجع له كل مرة تحتار. كل صف فيه المطلوب والمسار، من غير شرح، لأن الشرح فوق في الأقسام اللي فاتت.</p>
+  <table class="tbl tbl--sm"><tr><th>عايز تعمل إيه</th><th>تروح فين</th></tr><tr><td>تلخص إيميلاتك اليومية</td><td>Workspace Studio أو تطبيق Build صغير</td></tr><tr><td>تحلل تسجيل إنترفيو وتطلع نص</td><td>Playground بموديل Transcribe 1</td></tr><tr><td>تربط Gemini بأدوات تانية</td><td>n8n بعقدة Google Gemini</td></tr><tr><td>تطلّع تطبيق ويب بلينك</td><td>Build ثم Publish</td></tr><tr><td>تخلي Sheets يصنف صفوف تلقائي</td><td>Apps Script بلوحة Gemini</td></tr><tr><td>تحلل فيديو يوتيوب طويل</td><td>Playground برابط يوتيوب مباشرة</td></tr></table>
+  <p class="note">ملخص من الأقسام ٢ و٣ و٦، بمصادرها.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو الصف مش موجود في الجدول، يعني الحاجة لسه محتاجة تجربة، ومش محتاجة أداة جديدة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">44</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">07</div>
+<div class="divider__inner"><div class="divider__title">شغلك</div><div class="divider__sub">ست حالات عملية، كل واحدة خطوات جاهزة</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">45</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:31.0px;">
+  <div class="s-title">كتابة الأخبار: مسودة بمصدر جنب كل جملة</div>
+  <p class="s-text">أكبر وقت بيضيع في الخبر مش في الكتابة، في التحقق. الحالة دي بتخلي البحث الأولي والصياغة الأولى في خطوة واحدة، مع مصدر ظاهر، وبعدها بتفرز إنت الحقائق من الاقتباسات.</p>
+  <div class="steps"><div class="step"><div class="step__n">١</div><div class="step__t">Playground واختر <span class="lat">Gemini 4 Hydrogen</span>.</div></div><div class="step"><div class="step__n">٢</div><div class="step__t">تعليمات النظام: هويتك وأسلوبك، وكل رقم لازم مصدر.</div></div><div class="step"><div class="step__n">٣</div><div class="step__t">فعّل بحث جوجل المربوط من لوحة الإعدادات.</div></div><div class="step"><div class="step__n">٤</div><div class="step__t">اطلب الخبر، وبعدها اطلب تفصل: حقائق مؤكدة، اقتباسات، مصادر.</div></div><div class="step"><div class="step__n">٥</div><div class="step__t">لو عايز شكل ثابت، فعّل المخرجات المنظمة بجدول.</div></div></div>
+  <p class="note">المصادر: grounding، structured-output.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">اللي بتوفر: البحث الأولي والصياغة الأولى، بس المراجعة النهائية بتفضل عليك، ودي مش تفصيلة تتشال.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">46</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:31.0px;">
+  <div class="s-title">إدارة الصفحات: من عشرات التعليقات لقرار واحد</div>
+  <p class="s-text">أرقام الصفحة والتعليقات بتبقى كتير ومتفرقة، والتحليل بيأجل. الحالة دي بتحوّل الصور والأرقام لجدول فيه المنشور والمشكلة والاقتراح، فالقرار بيطلع من ورقة مش من إحساس.</p>
+  <div class="steps"><div class="step"><div class="step__n">١</div><div class="step__t">صوّر أو ارفع لقطات من أرقام الصفحة والتعليقات.</div></div><div class="step"><div class="step__n">٢</div><div class="step__t">ارفع الملف من Files API.</div></div><div class="step"><div class="step__n">٣</div><div class="step__t">اطلب تحليل: إيه اللي شغال، وإيه المكرر، وإيه اللي بيوقف القارئ.</div></div><div class="step"><div class="step__n">٤</div><div class="step__t">اطلب مخرجات منظمة بجدول: المنشور، المشكلة، الاقتراح.</div></div><div class="step"><div class="step__n">٥</div><div class="step__t">لو عايز متابعة أسبوعية، تطبيق صغير في Build يسجل في Sheets.</div></div></div>
+  <p class="note">المصادر: files، structured-output، aistudio-build-mode.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">اطلب من الموديل يقولك اللي مش شغال، مش اللي شغال. الاقتراحات اللي بتوجع هي اللي بتفرق.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">47</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">الصور والأغلفة: وصف دقيق، وتعديل بدل إعادة توليد</div>
+  <p class="s-text">توليد الصور بيروح في الوقت لما الوصف يبقى عام. الوصف البصري الدقيق بيقلل المحاولات، والتعديل على نسخة موجودة بيحافظ على الهوية بدل ما تعيد من الأول وتطلع صورة تانية خالص.</p>
+  <div class="steps"><div class="step"><div class="step__n">١</div><div class="step__t">اكتب وصف بصري: الموضوع، الإضاءة، الزاوية، الألوان، المقاس.</div></div><div class="step"><div class="step__n">٢</div><div class="step__t">ولّد ٣ نسخ بسياقات مختلفة واختر أقربها.</div></div><div class="step"><div class="step__n">٣</div><div class="step__t">عدّل على النسخة المختارة بدل إعادة التوليد.</div></div><div class="step"><div class="step__n">٤</div><div class="step__t">أي نص عربي جوه الصورة يتراجع بالعين، والأفضل تضيفيه في ملف تصميم منفصل.</div></div></div>
+  <p class="note">المصادر: image-generation، pricing.</p>
+  <div class="quick"><div class="quick__label">خد بالك</div><div class="quick__text">الصور مش متاحة مجانًا على Nano Banana 3، فخطط لها في الأسبوع اللي محتاجها فعلًا مش كل يوم.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">48</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">الريلز: من فيديو ناجح لسكريبت وتوقيت</div>
+  <p class="s-text">البنية الناجحة للريل مش سر، لكن استخراجها من فيديو شغال هو اللي بيوفر الوقت. الحالة دي بتخلي الموديل يحلل البنية، ويطلع سكريبت بجمل قصيرة وتوقيت تقريبي لكل مشهد.</p>
+  <div class="flow"><div class="node"><div class="node__name">تحليل</div><div class="node__desc">هوك وإيقاع ومشاهد</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">سكريبت</div><div class="node__desc">٣٠ ثانية بجمل قصيرة</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">صوت</div><div class="node__desc">تعليق جاهز للقراءة</div></div><div class="arrow">&#8592;</div><div class="node"><div class="node__name">مونتاج</div><div class="node__desc">في أداة خارجية</div></div></div>
+  <p class="note">المصادر: video-understanding، speech-generation.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">التجميع النهائي خارج AI Studio. الأداة بتوفر الكتابة والتجريب، ومش بديل عن المونتاج.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">49</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">فيديو طويل: محاضرة أو بث أو مؤتمر</div>
+  <p class="s-text">الفيديو الطويل هو أكتر حاجة بتاكل وقت في الشغل الإعلامي، والملاحظات اليدوية بتضيع نصها. الحالة دي بتطلع تلات مخرجات في طلب واحد، وبعدها تفتيش محدد على موضوع.</p>
+  <div class="steps"><div class="step"><div class="step__n">١</div><div class="step__t">لينك يوتيوب مباشرة، أو ملف من Files API.</div></div><div class="step"><div class="step__n">٢</div><div class="step__t">اطلب: ملخص في ١٠ نقط، وأهم ٥ اقتباسات بالطابع الزمني، وقائمة أسماء وأرقام.</div></div><div class="step"><div class="step__n">٣</div><div class="step__t">اطلب تفتيش: كل لحظة اتكلم فيها عن موضوع معين.</div></div><div class="step"><div class="step__n">٤</div><div class="step__t">راجع الاقتباسات على الفيديو قبل النشر، مش بعد.</div></div></div>
+  <p class="note">المصدر: video-understanding.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">حدد نطاق زمني في طلبك لو الفيديو طويل جدًا. التوكنز بتزيد مع الطول، والدقة بتحتاج تركيز.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">50</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">التفريغ الصوتي: أطول جزء في أي عمل صحفي</div>
+  <p class="s-text">تفريغ الإنترفيو يدويًا بياخد ساعات، وهو أول حاجة بتتأجل. الحالة دي بتخليه نص منسق وملخص واقتباسات صالحة للنشر، والمفردات المخصصة بتخلي الأسماء تطلع صح من أول مرة.</p>
+  <div class="steps"><div class="step"><div class="step__n">١</div><div class="step__t">ارفع الملف الصوتي، واختر موديل التفريغ.</div></div><div class="step"><div class="step__n">٢</div><div class="step__t">حدد عدد المتحدثين، والموديل بيفصل لحد ٨.</div></div><div class="step"><div class="step__n">٣</div><div class="step__t">حط أسماء الأماكن والمصطلحات في المفردات المخصصة قبل التفريغ.</div></div><div class="step"><div class="step__n">٤</div><div class="step__t">اطلب بعد التفريغ: نص منسق، وملخص، واقتباسات.</div></div></div>
+  <p class="note">المصدر: transcribe.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">التفريغ من ٨ ساعات في الملف الواحد، و٩٣ لغة. لو عندك أرشيف إنترفيهات، ده أسرع مكسب في الشغل كله.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">51</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">تطبيقان صغيران يبدأ بيهم أي حد</div>
+  <p class="s-text">أول تطبيق مش لازم يبقى فكرة كبيرة. أسهل نسخة بتشتغل هي اللي ليها وظيفة واحدة ومخرج واحد، وبعدها تزود عليها. دول مثالين من الشغل الإعلامي، والاتنين ممكنين في Build.</p>
+  <table class="tbl tbl--sm"><tr><th>التطبيق</th><th>أبسط نسخة تشتغل</th></tr><tr><td>صانع الريلز</td><td>حقل فكرة وزر توليد، بيطلع سكريبت ومشاهد وتوقيت</td></tr><tr><td>النظام الإعلامي</td><td>لوحة فيها أفكار ومحتوى مجدول ومصادر، وFirestore للبيانات</td></tr><tr><td>الخطة الاستراتيجية</td><td>مستند بأقسام ثابتة ومصادر، بمخرجات منظمة</td></tr></table>
+  <p class="note">المصادر: build-mode، deploying.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">تطبيق منشور بيستهلك من حدودك لما حد يستخدمه. لو الموديل مدفوع، التكلفة عليك. ابدأ بمستخدم واحد وهو إنت.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">52</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">شغلك</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">خطة أول أسبوع: يوم بيوم</div>
+  <p class="s-text">الخطة دي مش نظرية، دي ترتيب مقصود: كل يوم بيبني على اللي قبله، وآخر يومين بيراجعوا اللي اتعمل. لو ضاع يوم، متزحلقيهوش، خليه في آخر الأسبوع.</p>
+  <table class="tbl tbl--sm"><tr><th>اليوم</th><th>الخطوة</th><th>الناتج</th></tr><tr><td>الأول</td><td>تسجيل وتجربة برومبت بالعربي</td><td>حساب شغال وإحساس بالأداة</td></tr><tr><td>الثاني</td><td>تعليمات نظام لأسلوبك مع بحث مربوط</td><td>قالب كتابة ثابت</td></tr><tr><td>الثالث</td><td>تفريغ تسجيل حقيقي</td><td>نص وملخص جاهزين</td></tr><tr><td>الرابع</td><td>تحليل فيديو طويل</td><td>ملخص واقتباسات بطوابع</td></tr><tr><td>الخامس</td><td>تطبيق Build صغير</td><td>لينك شغال تجربيه</td></tr><tr><td>السادس</td><td>مراجعة الاستهلاك والحدود</td><td>صورة واضحة عن المجاني والمدفوع</td></tr></table>
+  <p class="note">الخطة مبنية على الحالات الست اللي فوق.</p>
+  <div class="quick quick--solid"><div class="quick__label">الخلاصة</div><div class="quick__text">لو هتعمل حاجة واحدة الأسبوع ده: تفريغ تسجيل حقيقي. أسرع مكسب، وأقل مخاطرة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">53</span></div></section></div><div class="frame"><section class="slide divider">
+<div class="divider__num">08</div>
+<div class="divider__inner"><div class="divider__title">القيود</div><div class="divider__sub">اللي لازم تعرفيه قبل ما تبني عليه شغل</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">54</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">القيود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">العربي: مفيش مقياس رسمي، فالتجربة هي الحكم</div>
+  <p class="s-text">جوجل مش ناشرة مقياس رسمي لجودة العربية في موديلات Gemini، ولا مقارنة لغوية بين الموديلات. اللي منشور حاجتين: إن البحث المربوط شغال مع كل اللغات المتاحة، وإن التوثيق بيحذر إن الخدمة بتدعم عدد محدد من اللغات، وإن البرومبت بلغة غير مدعومة ممكن يطلع نتائج غريبة.</p>
+  <div class="cols"><div class="col"><div class="col__t">اللي تعمليه</div><ul class="mini"><li>جرب على نص حقيقي من شغلك</li><li>قارن الموديلات على نفس البرومبت</li><li>راجع كل رقم واسم بعينك</li><li>احفظ البرومبت اللي نجح</li></ul></div>
+<div class="col col--soft"><div class="col__t">اللي متعمليهوش</div><ul class="mini"><li>تعتمد على مقياس من فيديو</li><li>تنشر أول مخرج زي ما هو</li><li>تفترض إن العربي زي الإنجليزي</li><li>تستخدم مخرج غير مراجَع في خبر</li></ul></div></div>
+  <p class="note">المصادر: grounding، troubleshooting.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">أي ادعاء عن تفوق موديل في العربي من غير مصدر رسمي، ده رأي. والحكم الحقيقي على نصوصك إنت.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">55</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">القيود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">الخصوصية: أهم بند في الجزء كله</div>
+  <p class="s-text">الفرق بين المجاني والمدفوع مش في السعر بس، في اللي بيحصل لمحتواك. الشروط الرسمية بتقول إن المدخلات والمخرجات في المجاني بتستخدم لتطوير منتجات جوجل وتقنياتها، وإن مراجعين بشريين ممكن يقرأوا ويعلّقوا عليها.</p>
+  <table class="tbl tbl--sm"><tr><th>البند</th><th>المجاني</th><th>المدفوع</th></tr><tr><td>استخدام محتواك للتحسين</td><td>نعم</td><td>لا</td></tr><tr><td>مراجعة بشرية</td><td>ممكن</td><td>لفترة محدودة لمنع الإساءة</td></tr><tr><td>معلومات حساسة</td><td>الشروط بتمنعها صريح</td><td>حسب ملحق معالجة البيانات</td></tr><tr><td>أوروبا وبريطانيا وسويسرا</td><td>شروط المدفوع</td><td>نفس الشروط</td></tr></table>
+  <p class="note">المصدر: ai.google.dev/gemini-api/terms.</p>
+  <div class="quick"><div class="quick__label">خد بالك</div><div class="quick__text">قاعدة عملية: أي محتوى عميل، أو مسودة قبل النشر، أو بيانات شخصية، مايتحطش في المجاني. إما مدفوع، أو شيل الأسماء والبيانات الأول.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">56</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">القيود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">قيود الشروط اللي بتحدد إنت تقدر تعمل إيه</div>
+  <p class="s-text">الشروط مش حبر على ورق، وفيها بنود بتحدد شكل الاستخدام المسموح. اللي يهمك في شغلك الإعلامي خمس نقط، وأي واحدة منهم لو اتكسرت ممكن تقفل الحساب مش المشروع بس.</p>
+  <ul class="blist"><li>١٨ سنة أو أكثر، وممنوع الاستخدام في موقع أو تطبيق موجّه لمن هم أقل من ١٨.</li><li>الاستخدام للمطورين لأغراض مهنية أو تجارية، مش للاستهلاك الشخصي.</li><li>ممنوع تطوير موديل منافس، أو محاولة استخراج الموديل أو نسخه.</li><li>تقديم التطبيقات لمستخدمين في أوروبا أو سويسرا أو بريطانيا بالمدفوع فقط.</li><li>ممنوع تجاوز فلاتر الأمان، والمسؤولية عليك في اختيار الإعدادات.</li></ul>
+  <p class="note">المصدر: ai.google.dev/gemini-api/terms.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">قبل ما تنشر تطبيق لجمهور، اقرأ البند اللي بيخص الجمهور. الشروط بتتكلم عن المستخدمين مش عنك.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">57</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">القيود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">مشاكل معروفة: الأعراض والسبب والحل</div>
+  <p class="s-text">أغلب المشاكل اللي هتقابلك متكررة ومعروفة، ومكتوبة في صفحة استكشاف الأخطاء. الجدول ده بيوفر عليك ساعة بحث كل مرة، لأن كل مشكلة جنبها سببها وحلها.</p>
+  <table class="tbl tbl--sm"><tr><th>العرض</th><th>السبب والحل</th></tr><tr><td>403 Access Restricted</td><td>منطقة غير مدعومة أو VPN، أو شروط غير مقبولة، أو أكتر من حساب في المتصفح</td></tr><tr><td>صفحة شروط السن</td><td>تاريخ الميلاد أقل من ١٨ أو غير محقق</td></tr><tr><td>429 حد معدل</td><td>تجاوز حد الدقيقة أو اليوم، أو موديل محتاج طبقة مدفوعة</td></tr><tr><td>رد No Content</td><td>إعدادات أمان حجبت الرد، شوف Safety من الرسالة</td></tr><tr><td>تكرار في النص</td><td>تعليمات صريحة لشكل الجداول، وتقليل الطلب</td></tr><tr><td>رد بيتوقف Recitation</td><td>المخرج قريب من نص موجود، صياغة أكثر تميزًا</td></tr></table>
+  <p class="note">المصدر: troubleshoot-ai-studio، troubleshooting.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">لو ظهرلك عرض مش في الجدول، ابدأ بصفحة استكشاف الأخطاء الرسمية قبل ما تدور في المنتديات.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">58</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">القيود</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body" style="font-size:32.5px;">
+  <div class="s-title">حدود عملية لازم تعرفها قبل ما تخطط</div>
+  <p class="s-text">فيه حاجات مش أخطاء ولا أعطال، هي طبيعة الأداة دلوقتي. لو عرفتها من الأول، مش هتبني خطة على حاجة مش موجودة، ومش هتتفاجأ في نص الشغل.</p>
+  <ul class="blist"><li>الحدود المجانية بتتغير، ومفيش جدول ثابت لكل موديل.</li><li>الحدود على مستوى المشروع، مش المفتاح. مفتاحين في نفس المشروع مش بيضاعفوا الحد.</li><li>حدود اليوم بترجع منتصف الليل بتوقيت المحيط الهادي، مش بتوقيت القاهرة.</li><li>تطبيق منشور بيستهلك حدودك إنت، ولو الموديل مدفوع التكلفة عليك.</li><li>موديل <span class="lat">Gemini 4 Argon</span> بيتشال من الاختيار في ١٥ ديسمبر ٢٠٢٦.</li></ul>
+  <p class="note">المصادر: rate-limits، models، pricing.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الفرق بين توقيت المحيط الهادي والقاهرة معناه إن حدك اليومي بيتجدد عندك الساعة ١٠ صباحًا تقريبًا، مش نص الليل.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">59</span></div></section></div><div class="frame"><section class="slide slide--paper ">
+<div class="s-head"><div class="s-kicker">مقارنة</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">مقارنة قصيرة: كل أداة بتعمل إيه فعلًا</div>
+  <p class="s-text">المقارنة هنا على الوظيفة والمتاح مجانًا، مش على جودة العربية، لأن مفيش مصدر رسمي بيقيس ده. وأسعار المنافسين بتتغير، فالأرقام من صفحاتهم الرسمية في نفس اليوم.</p>
+  <table class="tbl tbl--sm"><tr><th>الأداة</th><th>نوعها</th><th>المجاني</th><th>أقوى حاجة</th></tr><tr><td>Google AI Studio</td><td>مساحة عمل للمطورين</td><td>نعم، بحدود</td><td>مفتاح وبناء وتطبيق ونشر</td></tr><tr><td>ChatGPT</td><td>منتج محادثة جاهز</td><td>بحدود</td><td>سهولة الاستخدام</td></tr><tr><td>Claude</td><td>محادثة ومساحة عمل</td><td>بحدود</td><td>الكتابة الطويلة والمستندات</td></tr><tr><td>Gemini Notebook</td><td>بحث مربوط بمصادرك</td><td>نعم</td><td>إجابات مقيدة بمصادرك</td></tr></table>
+  <p class="note">المصادر: google-ai-plans، chatgpt.com/pricing، claude.com/pricing، notebooklm.google.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الثلاثة التانيين أدوات بتستخدمها، وAI Studio الأداة اللي بتطلع منها حاجة تشتغل بعديك.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">60</span></div></section></div><div class="frame"><section class="slide slide--paper closing">
+<div class="s-head"><div class="s-kicker">خلاصة</div><div class="s-mark">Google AI Studio</div></div>
+<div class="s-body">
+  <div class="s-title">الورشة بتديك مفتاح وتطبيق، والقرار بيفضل عندك</div>
+  
+  <ul class="blist"><li>التسجيل مجاني، ومصر مدعومة، والشرط الحقيقي هو ١٨ سنة وحساب واحد.</li><li>المجاني بيكفي للكتابة والتحليل والتفريغ، ومش بيكفي للصور والفيديو.</li><li>الخصوصية هي الحد الحقيقي: شغل عميل مايتحطش في المجاني.</li><li>أول تطبيق يبقى وظيفة واحدة، وبعدها التوسع.</li><li>أي رقم تنشريه، لازم يبقى جنبه مصدره، وأي حد مجاني ترجع للوحة.</li></ul>
+  
+  <div class="quick quick--solid"><div class="quick__label">الخلاصة</div><div class="quick__text">لو هتعمل حاجة واحدة بكرة: افتح Playground، اكتب تعليمات نظام بأسلوبك، وفرّغ تسجيل عندك. تلات حاجات، وأول نتيجة حقيقية.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num">61</span></div></section></div>
+
+</div>
+
+<script>
+(function(){
+  function fit(){
+    var k = 1;
+    document.querySelectorAll('.frame').forEach(function(f){
+      var s = f.querySelector('.slide');
+      if(!s) return;
+      var w = f.clientWidth || 360;
+      k = w / 1080;
+      s.style.transform = 'scale(' + k + ')';
+      f.style.height = Math.round(1350 * k) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+  document.addEventListener('DOMContentLoaded', fit);
+  setTimeout(fit, 150);
+})();
+</script>
+</body></html>
