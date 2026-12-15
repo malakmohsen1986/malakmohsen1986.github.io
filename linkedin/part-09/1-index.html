@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>الجزء التاسع: البرومنت في العمل الإعلامي</title>
+<style>
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: "Noto Sans Arabic", "Noto Sans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; counter-reset: pg; }
+.lat { font-family: "Noto Sans", sans-serif; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+.nw { white-space: nowrap; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; page-break-after: always; break-after: page; counter-increment: pg; }
+.slide:last-child { page-break-after: auto; }
+
+/* cover */
+.slide--dark { background: #111A24; color: #F7F5F0; }
+.cover__grid { position: absolute; inset: 0;
+  background-image: linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+  background-size: 90px 90px; }
+.cover__inner { position: absolute; inset: 0; padding: 120px 96px 150px; display: flex; flex-direction: column; justify-content: center; }
+.cover__kicker { font-family: "Noto Kufi Arabic", sans-serif; font-size: 30px; color: #E0A83C; letter-spacing: 1px; }
+.cover__big { font-family: "Noto Sans", sans-serif; font-weight: 700; font-size: 180px; line-height: 1; color: #FFFFFF; margin: 18px 0 6px; direction: ltr; text-align: right; }
+.cover__title { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.35; }
+.cover__sub { font-size: 28.5px; line-height: 1.75; color: #B9C4CC; margin-top: 30px; max-width: 880px; }
+.cover__rule { width: 120px; height: 5px; background: #0E6E68; margin: 54px 0 26px; }
+.cover__series { font-size: 27px; color: #8FA0AB; }
+
+/* divider */
+.divider { background: #0E6E68; }
+.divider__num { position: absolute; top: 92px; right: 96px; font-family: "Noto Sans", sans-serif; font-size: 150px; font-weight: 700; color: #ffffff22; line-height: 1; direction: ltr; }
+.divider__inner { position: absolute; right: 96px; left: 96px; top: 520px; }
+.divider__title { font-family: "Noto Kufi Arabic", sans-serif; font-size: 88px; font-weight: 700; line-height: 1.25; color: #fff; }
+.divider__sub { font-size: 32px; line-height: 1.7; color: #D6EAE7; margin-top: 28px; }
+
+/* content: em-based so one font-size on .s-body scales the slide */
+.slide--paper { background: #FAF8F4; }
+.s-head { position: absolute; top: 64px; right: 84px; left: 84px; display: flex; justify-content: space-between; align-items: baseline; }
+.s-kicker { font-family: "Noto Kufi Arabic", sans-serif; font-size: 24px; color: #0E6E68; letter-spacing: .5px; }
+.s-mark { font-size: 20px; color: #9AA0A6; }
+.s-body { position: absolute; top: 140px; right: 84px; left: 84px; bottom: 132px; display: flex; flex-direction: column; font-size: 33px; }
+.s-body > * { flex: 0 0 auto; }
+.s-title { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 600; font-size: 1.636em; line-height: 1.42; color: #111A24; }
+.s-text { font-size: 1em; line-height: 1.9; color: #2B3742; margin-top: 0.909em; }
+.s-text + .s-text { margin-top: 0.606em; }
+.note { font-size: 0.727em; line-height: 1.7; color: #6B7280; margin-top: 0.788em; padding-right: 0.667em; border-right: 4px solid #E0A83C; }
+.quick { margin-top: auto; background: #FFFFFF; border: 2px solid #E7E2D8; border-right: 7px solid #0E6E68; border-radius: 16px; padding: 0.667em 0.848em; }
+.quick__label { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.636em; color: #C97B2A; letter-spacing: 1px; margin-bottom: 0.242em; }
+.quick__text { font-size: 0.818em; line-height: 1.75; color: #2B3742; }
+.quick--solid { background: #0E6E68; border-color: #0E6E68; }
+.quick--solid .quick__label { color: #BFE3DE; }
+.quick--solid .quick__text { color: #FFFFFF; }
+.code { margin-top: 0.788em; background: #111A24; color: #EDF5F3; font-family: "Noto Sans Arabic", "Noto Sans", sans-serif; font-size: 0.727em; line-height: 1.9; padding: 0.667em 0.848em; border-radius: 14px; direction: rtl; text-align: right; }
+.code div { margin: 0; }
+.code--sm { font-size: 0.63em; line-height: 1.8; }
+.code__h { color: #E0A83C; }
+.s-foot { position: absolute; bottom: 52px; right: 84px; left: 84px; display: flex; justify-content: space-between; align-items: center; font-size: 21px; color: #9AA0A6; }
+.s-foot--dark { color: #7E8B95; }
+.s-num { font-family: "Noto Sans", sans-serif; font-weight: 600; direction: ltr; }
+.s-num:before { content: counter(pg, decimal-leading-zero); }
+
+/* chips */
+.chips { margin-top: 1.03em; display: grid; grid-template-columns: 1fr; gap: 0.424em; }
+.chip { background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 18px; padding: 0.606em 0.788em; }
+.chip__name { font-family: "Noto Kufi Arabic", sans-serif; font-weight: 600; font-size: 0.788em; color: #0E6E68; }
+.chips.tight { gap: 0.3em; }
+.chips.tight .chip { padding: 0.42em 0.72em; }
+.chips.tight .chip__desc { line-height: 1.5; }
+.chip__desc { font-size: 0.758em; line-height: 1.6; color: #2B3742; margin-top: 0.182em; }
+
+/* example boxes */
+.ex { margin-top: 0.788em; background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 18px; padding: 0.667em 0.848em; }
+.ex--bad { border-right: 7px solid #B4483C; }
+.ex--good { border-right: 7px solid #0E6E68; }
+.ex__label { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.636em; color: #C97B2A; letter-spacing: 1px; margin-bottom: 0.303em; }
+.ex__text { font-size: 0.788em; line-height: 1.9; color: #2B3742; }
+
+/* table */
+.tbl { width: 100%; margin-top: 0.909em; border-collapse: collapse; font-size: 0.667em; line-height: 1.55; }
+.tbl th { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.697em; color: #111A24; text-align: right; padding: 0.424em 0.364em; border-bottom: 3px solid #111A24; }
+.tbl td { padding: 0.424em 0.364em; border-bottom: 1.5px solid #E7E2D8; color: #2B3742; vertical-align: top; }
+.tbl td:first-child { font-weight: 600; color: #111A24; }
+.tbl--sm { font-size: 0.606em; }
+.tbl--sm th { font-size: 0.636em; padding: 0.333em 0.303em; }
+.tbl--sm td { padding: 0.333em 0.303em; }
+
+/* bullets */
+.blist { margin-top: 0.909em; list-style: none; }
+.blist li { position: relative; padding-right: 1.212em; font-size: 0.879em; line-height: 1.8; color: #2B3742; margin-bottom: 0.606em; }
+.blist li:before { content: ""; position: absolute; right: 0; top: 0.576em; width: 14px; height: 14px; border-radius: 50%; background: #0E6E68; }
+
+/* columns */
+.cols { display: flex; gap: 0.727em; margin-top: 1.03em; }
+.col { flex: 1; background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 20px; padding: 0.727em 0.667em; }
+.col--soft { background: #EDF5F3; border-color: #CFE3DF; }
+.col__t { font-family: "Noto Kufi Arabic", sans-serif; font-size: 0.758em; color: #111A24; margin-bottom: 0.424em; }
+.mini { list-style: none; }
+.mini li { font-size: 0.667em; line-height: 1.65; color: #2B3742; padding-right: 0.667em; position: relative; margin-bottom: 0.364em; }
+.mini li:before { content: ""; position: absolute; right: 0; top: 0.424em; width: 9px; height: 9px; background: #0E6E68; }
+
+/* steps */
+.steps { margin-top: 0.97em; }
+.step { display: flex; align-items: flex-start; background: #FFFFFF; border: 2px solid #E7E2D8; border-radius: 16px; padding: 0.485em 0.667em; margin-bottom: 0.364em; }
+.step__n { font-family: "Noto Sans", sans-serif; font-size: 0.758em; color: #0E6E68; width: 58px; flex: none; direction: ltr; text-align: right; }
+.step__t { font-size: 0.788em; line-height: 1.65; color: #2B3742; }
+
+/* closing */
+.closing .s-title { font-size: 1.758em; }
+.closing .blist li { font-size: 0.909em; }
+
+@media screen {
+  html, body { background: #0B1117; }
+  body { padding: 0 0 48px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+         max-width: 760px; margin: 0 auto; padding: 16px 16px 12px; color: #F7F5F0;
+         font-family: "Noto Kufi Arabic", sans-serif; }
+  .bar__t { font-size: 17px; line-height: 1.5; }
+  .bar__t small { display: block; font-family: "Noto Sans Arabic", sans-serif; font-size: 13px; color: #9AA6B2; margin-top: 4px; }
+  .deck { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .frame { width: 100%; max-width: 760px; position: relative; overflow: hidden;
+           border-radius: 12px; background: #FAF8F4; box-shadow: 0 2px 14px #0006; }
+  .frame > .slide { transform-origin: top right; }
+}
+@media print { .bar { display: none !important; } .frame { display: contents; } }
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap">
+</head><body>
+<div class="bar">
+  <div class="bar__t">الإعلام في زمن الذكاء الاصطناعي، الجزء 09: البرومنت في العمل الإعلامي
+    <small>ملاك محسن · اسحبي لتحت للتنقل بين الصفحات</small></div>
+</div>
+<div class="deck">
+<div class="frame"><section class="slide slide--dark"><div class="cover__grid"></div>
+<div class="cover__inner">
+  <div class="cover__kicker">سلسلة الإعلام في زمن الذكاء الاصطناعي</div>
+  <div class="cover__big">09</div>
+  <div class="cover__title">البرومنت<br>في العمل الإعلامي</div>
+  <div class="cover__sub">خمس وصفات جاهزة للنسخ في الخبر المؤسسي وبوستات الحملة وسكريبت الريلز وبروفايل الشخصية وتحليل محتوى الصفحة. كل وصفة تشرح متى تُستخدم، والنص الجاهز، ومثال قبل وبعد، وما يُراجع قبل النشر.</div>
+  <div class="cover__rule"></div>
+  <div class="cover__series">الجزء التاسع · ملاك محسن</div>
+</div><div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل ما نبدأ</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:25px;">
+  <div class="s-title">خمس أدوات، ومهمة واحدة: تقليل ما تخترعه الأداة</div>
+  <p class="s-text">هذه المادة لا تعلّم كتابة طلبات طويلة. تعلّم إغلاق الفراغات التي تملؤها الأداة بالتخمين. كل أداة هنا وصفة كاملة لنوع واحد من النصوص في العمل الإعلامي، وتعمل بلا معرفة تقنية.</p>
+  <div class="chips tight"><div class="chip"><div class="chip__name">٠١ الخبر المؤسسي</div><div class="chip__desc">واقعة موثقة تتحول إلى خبر من ثلاث فقرات، بلا صفات تقوم مقام الوقائع.</div></div><div class="chip"><div class="chip__name">٠٢ بوستات الحملة</div><div class="chip__desc">خمسة إلى عشرة بوستات، كل واحد بفكرة مختلفة ودعوة واحدة.</div></div><div class="chip"><div class="chip__name">٠٣ سكريبت الريلز</div><div class="chip__desc">من ٢٠ إلى ٤٥ ثانية، في جدول توقيت وصورة وتعليق صوتي.</div></div><div class="chip"><div class="chip__name">٠٤ بروفايل الشخصية</div><div class="chip__desc">تعريف بشخص، بلا صفة لا يسندها شيء في النص.</div></div><div class="chip"><div class="chip__name">٠٥ تحليل محتوى الصفحة</div><div class="chip__desc">قراءة أرقام صفحة فعلية، ثم خطة عشرة منشورات.</div></div></div>
+  <p class="s-text">الوصفات الخمس تشترك في البناء نفسه: معطيات أولًا، ثم مهمة واحدة، ثم قيود قابلة للفحص، ثم شكل الناتج، ثم سطر يكشف ما لم يوجد. والاختلاف بينها في نوع المعلومة التي يحتاجها كل نص.</p>
+  <div class="quick"><div class="quick__label">القاسم المشترك</div><div class="quick__text">كل وصفة تنتهي بسطر يطلب من الأداة أن تقول ما لم تجده. هذا السطر هو الفرق بين نص يُنشر ونص يُراجع.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل ما نبدأ</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:34.5px;">
+  <div class="s-title">كل أداة في أربعة أجزاء، والرابع هو الأهم</div>
+  <p class="s-text">القارئ الذي يتخطى الجزء الرابع يحصل على نص سريع، ويحصل على الخطأ نفسه الذي كان يمكن منعه في دقيقة واحدة.</p>
+  <div class="steps"><div class="step"><div class="step__n">٠١</div><div class="step__t">متى تستخدمها: الحالة التي تصلح لها الأداة، والحالة التي لا تصلح لها.</div></div><div class="step"><div class="step__n">٠٢</div><div class="step__t">النص الجاهز: برومنت كامل بخانات بين قوسين معقوفة تُستبدل ببياناتك.</div></div><div class="step"><div class="step__n">٠٣</div><div class="step__t">مثال قبل وبعد: نص ضعيف، ونص مكتوب بالوصفة نفسها على المعلومة نفسها.</div></div><div class="step"><div class="step__n">٠٤</div><div class="step__t">ما يُراجع: أسئلة تُفحص في الناتج قبل النشر، لا بعده.</div></div></div>
+  <p class="s-text">وأكثر ما يُتخطى في القراءة السريعة هو الجزء الرابع، لأنه لا يضيف معلومة جديدة عن الأداة، بل يضيف سؤالًا يُطرح على الناتج. وهو الجزء الذي يحدد إن كان النص سيُنشر أم سيعود للتعديل.</p>
+  <p class="note">الأمثلة والأرقام في هذه المادة افتراضية، ووضعت للتوضيح فقط، ولا تصلح للنشر كما هي.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل ما نبدأ</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:29.5px;">
+  <div class="s-title">المنهج من موقع، والوصفات مكتوبة من الصفر</div>
+  <p class="s-text">قُرئ موقع <span class="lat">prompts.osirix.online</span> كاملًا قبل كتابة أي سطر: الصفحة الرئيسية، وملف البرومنتات، ونسخته المطبوعة. الموقع مكتبة صغيرة اسمها <span class="lat">Ihemax Prompts</span> فيها أحد عشر برومنتًا في تصنيفات مثل صور المنتجات والمتاجر الإلكترونية وأدوات الفيديو والتطبيقات ووكلاء الذكاء الاصطناعي.</p>
+  <p class="s-text">أقرب ما في الموقع إلى العمل الإعلامي ثلاثة برومنتات عن إنتاج الفيديو. أما الكتابة التحريرية نفسها، أي صياغة خبر أو بوست أو سكريبت أو بروفايل أو تحليل محتوى، فغير موجودة فيه ولا في ملفه المطبوع. لذلك هذه المادة ليست نقلًا عنه، ولا تصح نسبتها إليه.</p>
+  <p class="s-text">والفرق بين نقل برومنت جاهز وكتابة وصفة أن الأولى تصلح لمهمة واحدة، والثانية تصلح لكل نص من النوع نفسه، لأنها تحدد ما يجب أن يوجد قبل الكتابة لا بعدها.</p>
+  <p class="note">المأخوذ من الموقع طريقته في التنظيم، وهي طريقة جيدة: خانات بين قوسين يعدلها المستخدم، ثم نسخة نهائية تُنسخ كما هي، ثم خطوة مراجعة قبل الاستخدام. والوصفات الخمس مكتوبة من الصفر على أساس ثابت في هندسة البرومنت: الدور والسياق والمهمة والقيود وشكل الناتج.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">خانات تُعدل، ثم نسخة تُنسخ، ثم مراجعة. هذا الترتيب هو ما يحمي النص.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide divider">
+<div class="divider__num">٠١</div>
+<div class="divider__inner"><div class="divider__title">كيف يُبنى البرومنت</div><div class="divider__sub">العناصر الستة التي تجعل الناتج قابلًا للنشر</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:32px;">
+  <div class="s-title">النموذج يملأ الفراغ بأشبه نص رآه، لا بأشبه حقيقة عندك</div>
+  <p class="s-text">النموذج اللغوي يكتب باحتمالات. كل فراغ يُترك في التعليمات يملؤه بأكثر ما يشبه النصوص التي رآها، لا بأكثر ما يشبه الحقيقة التي تملكها. من هنا تأتي معظم الأخطاء في النصوص التي تكتبها الأدوات: رقم يبدو معقولًا ولا مصدر له، وتصريح بليغ لم يقله صاحبه، وجملة ختامية عامة تحاول أن تغطي غياب المعلومة.</p>
+  <ul class="blist"><li>الخانة الفارغة دعوة للتخمين، والعبارة الصريحة قيد يمنع الاختراع.</li><li>الطلب الطويل بلا وقائع يبقى طلبًا فارغًا، مهما كان أسلوبه جيدًا.</li><li>الخطأ الذي لا يُمنع في البرومنت يُكتشف بعد النشر، وحينها يكون تصحيحه أغلى.</li></ul>
+  <p class="s-text">والنتيجة العملية أن البرومنت الجيد يشبه نموذجًا إداريًا أكثر من كونه محادثة: خانات تُملأ، وشروط تُفحص، وناتج محدد الشكل يمكن قبوله أو رده.</p>
+  <div class="quick"><div class="quick__label">المهمة</div><div class="quick__text">المهمة ليست كتابة طلب طويل، بل إغلاق الفراغات التي لا يُراد للأداة أن تملأها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:26px;">
+  <div class="s-title">خمسة عناصر تكون البرومنت، وسادس يجعله قابلًا للنشر</div>
+  <div class="chips tight"><div class="chip"><div class="chip__name">الدور</div><div class="chip__desc">جملة واحدة تحدد من يتكلم ولمن، فتضبط المفردات ودرجة الحماس.</div></div><div class="chip"><div class="chip__name">الوقائع</div><div class="chip__desc">المعلومات التي سيعتمد عليها النص، مكتوبة كقائمة قبل أي شيء آخر.</div></div><div class="chip"><div class="chip__name">المهمة</div><div class="chip__desc">فعل واحد واضح: اكتب خبرًا من ثلاث فقرات، أو استخرج الأنماط.</div></div><div class="chip"><div class="chip__name">القيود</div><div class="chip__desc">ما يُمنع وما يُلزم، بصيغة يمكن فحصها في الناتج.</div></div><div class="chip"><div class="chip__name">الشكل</div><div class="chip__desc">عدد الفقرات، والعنوان، والجدول وأعمدته، والهاشتاجات وعددها.</div></div><div class="chip"><div class="chip__name">الطلب الختامي</div><div class="chip__desc">جملة تطلب من الأداة أن تفصح عما لم تجده وما افترضته.</div></div></div>
+  <p class="s-text">وترتيب العناصر ليس اعتباطًا: الوقائع قبل المهمة، لأن المهمة تُصاغ على قدر ما يوجد من معلومة، والقيود بعد المهمة لأنها تمنع الانحراف عنها، والشكل في النهاية لأنه آخر ما يُراجع.</p>
+  <div class="quick"><div class="quick__label">لماذا ستة</div><div class="quick__text">الخمسة الأولى تجعل النص مكتوبًا، والسادس يجعل النص قابلًا للمراجعة قبل النشر.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:33px;">
+  <div class="s-title">الدور يضبط المفردات ودرجة الحماس</div>
+  <p class="s-text">جملة واحدة تحدد من يتكلم ولمن. محرر أخبار مؤسسية، أو كاتب محتوى تسويقي، أو محلل محتوى. الدور ليس زينة في أول البرومنت، هو الذي يقرر نوع الكلمات التي تخرج.</p>
+  <ul class="blist"><li>محرر الأخبار يكتب بلا صفات، وكل جملة عنده تحمل معلومة أو نتيجة.</li><li>كاتب الحملة يحتاج فعلًا واضحًا في أول سطر، لأن القارئ يمر على المنشور ولا يجلس لقراءته.</li><li>محلل المحتوى يحتاج لغة تفرق بين الرقم والاستنتاج في كل فقرة.</li></ul>
+  <p class="s-text">وفي العمل المؤسسي، الدور يحدد أيضًا من لا يتكلم: محرر الأخبار لا يكتب رأيًا، وكاتب الحملة لا يكتب حكمًا على جهة أخرى. وهذا ما يجعل الدور قيدًا لا زينة.</p>
+  <p class="note">لو تُرك الدور، اختارت الأداة نبرة عامة تميل إلى الإعلان. النبرة العامة تصلح لكل شيء، ولا تنفع في شيء.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الدور سطر واحد، لكنه يحدد أسلوب الصفحات التي تليه.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:32.5px;">
+  <div class="s-title">الوقائع قائمة أولًا، وما لا يُملك يُكتب صريحًا</div>
+  <p class="s-text">المعلومات التي سيعتمد عليها النص تُكتب كقائمة قبل أي شيء آخر: ما حدث، وأين، ومتى، والأرقام، والأسماء والألقاب كما وردت. ويُحدد ما لا يُملك بصراحة، لأن كلمة لا يوجد تصريح أفضل كثيرًا من ترك الخانة فارغة.</p>
+  <p class="s-text">الوقائع هي الجزء الوحيد في البرومنت الذي لا تستطيع الأداة تعويضه. المهمة والشكل والقيود يمكن تحسينها في جولة ثانية، أما معلومة ناقصة فلا تأتي بها جولة، بل تخرج من النص أو تُخترع.</p>
+  <p class="s-text">وكل واقعة تُكتب بصيغة يمكن نقلها إلى النص كما هي: اسم الجهة بلقبها، والرقم بمصدره، والتاريخ باليوم والشهر. الصيغة الغامضة في القائمة تخرج غامضة في النص.</p>
+  <p class="note">الأسماء والألقاب تُنقل كما وردت حرفيًا، بلا اختصار ولا تحسين. الخطأ في اللقب لا يبدو خطأ إملائيًا، بل يبدو قلة تدقيق في شأن صاحبه.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">قبل كتابة البرومنت، تُكتب الوقائع على ورقة. إن لم تكن الوقائع جاهزة، فالمشكلة ليست في الأداة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:31px;">
+  <div class="s-title">فعل واحد في كل مرة</div>
+  <p class="s-text">المهمة المركبة التي تطلب كتابة وتحليلًا واقتراح خطة في تعليمة واحدة تنتج عادة أضعف نسخة من كل واحدة، لأن الأداة توزع جهدها على ثلاثة أعمال في وقت واحد.</p>
+  <p class="s-text">والفصل هنا لا يطيل العمل. طلب واضح واحد يعطي نتيجة تصلح للنشر، وطلب مركب يعطي ثلاث نسخ ضعيفة تحتاج ثلاث جولات تصحيح، فيصبح الطريق الأطول هو الذي بدا أقصر.</p>
+  <div class="cols"><div class="col"><div class="col__t">مهمة مركبة</div><ul class="mini"><li>اكتب الخبر وحلله واقترح خطة نشر</li><li>ثلاث مهام في تعليمة واحدة</li><li>النتيجة: ثلاثة نصوص متوسطة</li></ul></div><div class="col col--soft"><div class="col__t">مهمة واحدة</div><ul class="mini"><li>اكتب الخبر من ثلاث فقرات</li><li>مهمة واحدة بقيود واضحة</li><li>النتيجة: نص يصلح للنشر</li></ul></div></div>
+  <p class="s-text">وفي الممارسة، أصعب ما في المهمة الواحدة هو تحديد الفعل الأساسي: الخبر يحتاج فعلًا واحدًا هو الكتابة، والتحليل يحتاج فعلًا واحدًا هو الاستخراج. الخلط بينهما هو أصل معظم النواتج الضعيفة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">إن احتاج العمل ثلاث مهام، فثلاث جولات منفصلة أسرع من جولة واحدة تحملها كلها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">القيد الجيد يُفحص في ثوان</div>
+  <p class="s-text">القيود أهم جزء في البرومنت وأكثره إهمالًا. وهي نوعان: قيود منع، مثل لا يُضاف رقم غير موجود ولا يُنسب تصريح، وقيود أسلوب، مثل لا صفات مبالغ فيها وجمل قصيرة وطول محدد. والشرط في النوعين أن يكون القيد قابلًا للفحص.</p>
+  <table class="tbl"><tr><th>ليس قيدًا</th><th>قيد يمكن فحصه</th></tr><tr><td>اكتب بأسلوب جيد</td><td>الجملة لا تزيد عن ٢٠ كلمة</td></tr><tr><td>في إطار حرص المؤسسة</td><td>لا تبدأ بعبارة في إطار حرص</td></tr><tr><td>كن دقيقًا في الأرقام</td><td>كل رقم في النص موجود في الوقائع</td></tr><tr><td>اجعل النص جذابًا</td><td>لا تستخدم: فرصة العمر، الأول من نوعه</td></tr></table>
+  <p class="s-text">والقاعدة العملية: إن كان القيد لا يمكن التحقق منه بقراءة الناتج مرة واحدة، فهو ليس قيدًا في هذا البرومنت، بل ملاحظة عامة تصلح لأي نص.</p>
+  <p class="note">القيد الذي لا يمكن فحصه لا يمكن تنفيذه أيضًا، لأن الأداة لا تعرف متى توقفت عن الوفاء به.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">الشكل يوفر جولات كاملة</div>
+  <p class="s-text">الشكل يعني عدد الفقرات، ووجود عنوان، والجدول المطلوب وأعمدته، والهاشتاجات وعددها. تحديده في البرومنت يوفر جولات تعديل كاملة، لأن أكثر ما يُعاد كتابته في الناتج هو ترتيبه لا مضمونه.</p>
+  <p class="s-text">البرومنت الذي يقول اكتب بوستًا يعطي فقرة طويلة، والبرومنت الذي يقول سطر أول ثم ٦٠ إلى ٩٠ كلمة ثم دعوة واحدة يعطي بوستًا يُنشر. الفرق ليس في جودة الكتابة، بل في تحديد ما يُراد رؤيته على الشاشة.</p>
+  <p class="s-text">والشكل يشمل أيضًا ما لا يُكتب: عدد الهاشتاجات المطلوب، وطول العنوان، وهل تُسمح علامات التعجب. كل ما لا يُحدد يُترك لاختيار الأداة، واختيارها يميل إلى المبالغة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">كل ما يمكن وصفه بالشكل يُكتب في البرومنت، لأن وصفه بعد الناتج يكلف جولة كاملة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:34.5px;">
+  <div class="s-title">الطلب الختامي هو الذي يحول الأداة إلى مراجع</div>
+  <p class="s-text">جملة في آخر البرومنت تطلب من الأداة أن تفصح عن حدودها: تذكر كل معلومة احتاجتها ولم تُذكر، أو الافتراضات التي بنت عليها، أو تضع قائمة بكل موضع في النص يمكن أن يُقرأ على أكثر من معنى.</p>
+  <p class="s-text">هذه الجملة لا تحسّن النص، بل تكشف الثغرة فيه قبل أن ينشر. وحين تخرج القائمة، تكون المشكلة قد صارت سؤالًا محددًا يُطرح على صاحب المعلومة، بدلًا من ملاحظة تُكتشف في التعليقات.</p>
+  <p class="s-text">وهذه الجملة تفيد أيضًا في النصوص التي تبدو سليمة: قد تخرج قائمة بثلاثة مواضع يمكن قراءتها على أكثر من معنى، وكلها مواضع كان القارئ سيقرأها كما يشاء.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">هذه الجملة هي الفرق بين أداة تكتب وأداة تراجع نفسها، وهي أرخص مراجعة يمكن الحصول عليها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">أربع جمل تصلح لأي برومنت</div>
+  <p class="s-text">هذه الجمل الأربع لا تخص نوعًا دون نوع، وتضاف كما هي إلى أي برومنت في أي مجال.</p>
+  <div class="code code--sm"><div>إن لم تجد المعلومة في الوقائع التي أعطيتك، اكتب مكانها: غير متوفر، ولا تُكملها من عندك.</div><div>&nbsp;</div><div>بعد الناتج، اذكر الافتراضات التي بنيت عليها، وضعها في قائمة منفصلة.</div><div>&nbsp;</div><div>اكتب الناتج كاملًا كما سيُنشر، بلا مقدمة قبله ولا تعليق بعده.</div><div>&nbsp;</div><div>لا تكرر كلمة أو عبارة في النص أكثر من مرة إن كان هناك بديل أوضح.</div></div>
+  <p class="s-text">والجملة الأولى هي الأكثر استخدامًا في العمل اليومي، لأن أكثر ما يعطل نصًا هو خانة ناقصة تُملأ برقم أو اسم لا وجود له.</p>
+  <p class="note">الجملة الثالثة تبدو شكلية وهي عملية: المقدمة والتعليق هما ما يُحذف أولًا عند النشر، وحذفهما يستهلك وقتًا في كل مرة.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">بناء البرومنت</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:33.5px;">
+  <div class="s-title">الطول المفيد طول الوقائع والقيود، لا طول الشرح</div>
+  <p class="s-text">الجملة التي تشرح لماذا يُراد الشيء تستهلك مساحة كان يمكن أن تحمل قيدًا يمنع خطأ. والبرومنت الطويل بلا وقائع يبقى برومنتًا فارغًا مهما بلغ طوله، بينما البرومنت القصير بوقائع دقيقة وقيود محددة يعمل أفضل منه.</p>
+  <ul class="blist"><li>كل جملة في البرومنت إما معلومة أو قيد أو شكل، وما خرج عن الثلاثة يُحذف.</li><li>الشرح الطويل يضعف الأداة لأنه يوزع انتباهها بين الطلب وأسبابه.</li><li>التكرار في البرومنت لا يؤكد الطلب، بل يجعله يبدو اختياريًا.</li></ul>
+  <p class="s-text">والمعيار العملي: إذا كان يمكن حذف جملة من البرومنت بلا أن يتغير الناتج، فهي جملة زائدة، وموضعها الأول في قائمة الحذف.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">برومنت من نصف صفحة فيه وقائع وقيود أفضل من صفحتين شرح، والنتيجة تظهر في أول جولة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide divider">
+<div class="divider__num">٠٢</div>
+<div class="divider__inner"><div class="divider__title">الخبر المؤسسي</div><div class="divider__sub">واقعة موثقة تتحول إلى خبر من ثلاث فقرات</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الأولى</div><div class="s-mark">الخبر المؤسسي</div></div>
+<div class="s-body" style="font-size:34.5px;">
+  <div class="s-title">متى تستخدمها: الأداة مصوغ لا مراسل</div>
+  <p class="s-text">تُستخدم عند وجود واقعة موثقة، مثل نشاط أو افتتاح أو نتائج أو تكريم، ومعلوماتها متوفرة، والمراد صياغة خبرية منظمة. وتُستخدم أيضًا عند وجود مسودة ركيكة تحتاج إعادة كتابة على المعلومات نفسها.</p>
+  <p class="s-text">الأداة هنا لا تجمع المعلومات ولا تتحقق منها، فهي تصوغ ما يُعطى لها فقط. الفرق بين المصوغ والمراسل أن المراسل يسأل ويذهب ويسمع، والمصوغ يرتب ما وصل إليه.</p>
+  <p class="s-text">والفرق بين الحالتين في الأثر: المسودة الركيكة تُعالج بالوصفة نفسها، لأن الوصفة تعيد ترتيب المعلومات ولا تنشئها.</p>
+  <p class="note">الحالة التي لا تصلح لها: واقعة بلا أرقام ولا أسماء ولا تصريح. في هذه الحالة لا ينتج عن الأداة خبر، بل إعلان بصيغة خبر.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">إن كانت الوقائع ناقصة، تُجمع أولًا. البرومنت لا يعوّض معلومة غير موجودة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الأولى</div><div class="s-mark">الخبر المؤسسي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: الدور والوقائع</div>
+  <div class="code"><div class="code__h">أنت محرر أخبار مؤسسية، تكتب بالعربية الفصحى بأسلوب صحفي مباشر، وتلتزم حرفيًا بالمعلومات التي تصلك.</div><div>&nbsp;</div><div>الوقائع التي عندي:</div><div>- الحدث: [ما جرى، في جملة واحدة]</div><div>- المكان والزمان: [المكان، والتاريخ]</div><div>- الأرقام: [عدد المشاركين، والمدة، وأي رقم موثق آخر]</div><div>- الجهات والأسماء: [الأسماء والألقاب كما وردت حرفيًا]</div><div>- التصريحات: [نص التصريح ومن قاله ولقبه، أو اكتب: لا يوجد تصريح]</div><div>- الجمهور: [من سيقرأ الخبر]</div></div>
+  <p class="s-text">وخانة الجمهور ليست شكلية: خبر يُقرأ داخل المؤسسة يختلف عن خبر يُقرأ خارجها في مقدار الشرح الذي يحتاجه وفي الأسماء التي يمكن الاستغناء عنها.</p>
+  <p class="note">الخانات بين قوسين معقوفة تُستبدل بالبيانات، وما لا يُملك يُكتب فيه: لا يوجد تصريح.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الأولى</div><div class="s-mark">الخبر المؤسسي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: المهمة والقيود</div>
+  <div class="code code--sm"><div>اكتب خبرًا من ثلاث فقرات:</div><div>الفقرة الأولى تبدأ بأقوى معلومة في الحدث، رقم أو نتيجة، وتجيب عن ماذا ومتى وأين ومن.</div><div>الفقرة الثانية تفاصيل ما جرى بترتيبه الطبيعي.</div><div>الفقرة الثالثة التصريح الرسمي إن وجد، ثم جملة واحدة عن قيمة النشاط لمن يخصه. إن لم يوجد تصريح، اكتفِ بفقرتين ولا تكتب مكانه جملة عامة.</div><div>&nbsp;</div><div class="code__h">قيود:</div><div>- لا تُضف رقمًا أو اسمًا أو لقبًا أو تصريحًا غير موجود في الوقائع أعلاه.</div><div>- لا تبدأ بعبارة مثل: في إطار حرص المؤسسة على.</div><div>- لا تستخدم هذه الصفات: رائد، متميز، فريد، الأول من نوعه، بصمة لا تُنسى.</div><div>- العنوان في سطر واحد، ويحمل معلومة، وبلا علامات تعجب.</div><div>- الطول بين ١٢٠ و١٨٠ كلمة.</div><div>- الأسماء والألقاب تُكتب كما وردت، دون تصرف.</div><div>&nbsp;</div><div>بعد الخبر، اكتب في قائمة منفصلة: كل معلومة احتجت إليها ولم أذكرها، وكل مكان في النص يمكن أن يُقرأ على أكثر من معنى.</div></div>
+<p class="s-text">ولاحظ أن الطول محدد بعدد كلمات، وأن المنع جاء بأمثلة يمكن البحث عنها في الناتج. وهذان القيدان يحلان معظم مشكلات النص قبل قراءته.</p>
+  </div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الأولى</div><div class="s-mark">الخبر المؤسسي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">ثلاثة قرارات في هذا البرومنت تستحق الشرح</div>
+  <ul class="blist"><li>الفقرة الأولى تبدأ بأقوى معلومة لا بمناسبة الحدث. كثير من القراء لا يتجاوز السطرين الأولين، والمناسبة في البداية تؤجل الخبر إلى حيث لا يصل القارئ.</li><li>التصريح له موضع محدد في الفقرة الثالثة، حتى لا يتحول الخبر إلى سلسلة تصريحات بلا وقائع.</li><li>منع العبارات الافتتاحية جاء بصيغة أمثلة محددة لا بصيغة نصيحة، لأن النصيحة العامة لا تُنفذ.</li></ul>
+  <p class="s-text">والنتيجة أن الخبر يبدأ بما يهم القارئ لا بما يهم الجهة، وهذا هو الفرق بين خبر يُقرأ حتى نهايته وخبر يُغلق بعد السطر الأول.</p>
+  <p class="note">وأهم سطر في البرومنت هو الأخير، الذي يطلب من الأداة أن تكتب ما احتاجته ولم تجده. هذا السطر هو الذي يكشف أن عدد المشاركين لم يُذكر، أو أن اسم الجهة كتب بلا لقب، قبل أن يكتشفه القارئ.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الأولى</div><div class="s-mark">الخبر المؤسسي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي بأرقام افتراضية: قبل</div>
+  <div class="ex ex--bad"><div class="ex__label">نص بلا برومنت</div><div class="ex__text">في إطار حرص المركز على تنمية مهارات الشباب، نظم المركز دورة تدريبية متميزة في مجال الإسعافات الأولية لعدد من المتدربين، حاضر فيها نخبة من المدربين المتخصصين، ولاقت الدورة تفاعلًا كبيرًا وإشادة واسعة من المشاركين، مؤكدًا استمرار مثل هذه البرامج.</div></div>
+  <ul class="blist"><li>لا رقم في النص، ولا نتيجة، ولا اسم.</li><li>الصفات تقوم مقام الوقائع: متميزة، نخبة، كبير، واسعة.</li><li>الجملة الأخيرة بلا فاعل واضح، ولا تحمل قرارًا يمكن التحقق منه.</li></ul>
+  <p class="s-text">ولاحظ أن النص لا يخطئ في اللغة، بل يخطئ في الوظيفة: كل جملة صحيحة نحويًا، ولا واحدة منها تحمل معلومة يمكن التحقق منها.</p>
+  <p class="note">هذا النص يصلح إعلانًا ولا يصلح خبرًا، والفرق ليس في اللغة بل في المعلومات.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الأولى</div><div class="s-mark">الخبر المؤسسي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي: بعد</div>
+  <div class="ex ex--good"><div class="ex__label">النص بالوصفة نفسها</div><div class="ex__text">اختتم مركز تدريب مهني دورة الإسعافات الأولية التي استمرت ثلاثة أيام، بمشاركة ٤٠ متدربًا، بإشراف مدربين معتمدين. وتضمنت الدورة تدريبًا عمليًا على الإنعاش القلبي الرئوي والتعامل مع النزيف والحروق، وانتهت باختبار عملي اجتازه ٣٦ متدربًا. وقالت منسقة البرامج في المركز إن الدورة ستُعاد مرة كل ثلاثة أشهر ضمن برنامج تدريبي سنوي. وجاءت الدورة ضمن برنامج يستهدف تأهيل المتدربين للتعامل مع الحالات الطارئة في مواقع العمل.</div></div>
+  <p class="s-text">والتصريح في النص طويل نسبيًا لأن منسقة البرامج لم تقدم رقمًا جديدًا، بل قدمت قرارًا: تكرار الدورة كل ثلاثة أشهر. القرار معلومة، والتكرار بلا قرار ليس معلومة.</p>
+  <p class="note">كل جملة في هذه النسخة يمكن أن تُسأل عنها فتجيب. والتصريح نُقل بالمعنى لا بعلامات تنصيص، لأن الافتراض أن النص الحرفي غير متاح، والبرومنت يمنع اختراعه.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">النسخة الأولى تصلح لأي مركز في أي مجال، والثانية لا تصلح لغير هذا المركز. هذا هو اختبار الخبر الجيد.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الأولى</div><div class="s-mark">الخبر المؤسسي</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">ما يُراجع في الناتج قبل النشر</div>
+  <div class="steps"><div class="step"><div class="step__n">٠١</div><div class="step__t">كل رقم في الناتج: هل هو موجود في الوقائع التي أُعطيت للأداة؟</div></div><div class="step"><div class="step__n">٠٢</div><div class="step__t">كل لقب: هل كُتب كما ورد حرفيًا، بلا اختصار ولا تحسين؟</div></div><div class="step"><div class="step__n">٠٣</div><div class="step__t">التصريح: هل هو منقول حرفيًا ومن صاحبه فعلًا، أم صياغة بالمعنى؟</div></div><div class="step"><div class="step__n">٠٤</div><div class="step__t">العنوان: هل يحمل معلومة، أم مجرد تعبير عام؟</div></div></div>
+  <p class="s-text">وإن ظهرت في الناتج معلومة غير موجودة في الوقائع، فالمشكلة في البرومنت لا في الأداة، ويجب إضافة قيد يمنعها قبل الجولة الثانية.</p>
+  <p class="note">السؤال الثالث هو الأهم. التصريح المكتوب بلسان شخص لم يقله هو أسرع طريق إلى مشكلة لا تُصلح بحذف منشور.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">المراجعة هنا أربعة أسئلة، وتستغرق دقيقتين، وتمنع أخطاء تحتاج أسابيع لتصحيح أثرها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide divider">
+<div class="divider__num">٠٣</div>
+<div class="divider__inner"><div class="divider__title">بوستات الحملة</div><div class="divider__sub">خمسة إلى عشرة بوستات، كل واحد بفكرة مختلفة</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:33px;">
+  <div class="s-title">متى تستخدمها: حملة تحتاج سلسلة لا بوستًا واحدًا</div>
+  <p class="s-text">تُستخدم عند وجود حملة على منصة تحتاج خمسة إلى عشرة بوستات متتابعة. الخطأ الشائع في هذه الحالة أن تخرج البوستات كلها بالفكرة نفسها وبصياغات متعددة، فيقرأ المتابع خمس رسائل ويشعر أنه قرأ رسالة واحدة.</p>
+  <p class="s-text">الحملة الناجحة تحمل فكرة واحدة كبيرة موزعة على زوايا مختلفة، لا جملة واحدة معادة خمس مرات. والوصفة هنا تجبر الأداة على إنتاج الزوايا قبل الصياغة.</p>
+  <p class="s-text">والفرق بين الحملة وسلسلة الإعلانات أن الحملة تعرف ما تريد أن يفعله القارئ في النهاية، والسلسلة تعرف فقط ما تريد أن تقوله.</p>
+  <p class="note">الحالة التي لا تصلح لها: بوست واحد لمناسبة واحدة. عندئذٍ يكون السؤال عن الصياغة لا عن الحملة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">عدد الرسائل ليس نجاحًا. النجاح أن يخرج المتابع بفكرة واحدة واضحة بعد خمسة بوستات.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: الدور والمعطيات</div>
+  <div class="code"><div class="code__h">أنت كاتب محتوى لحملة على [المنصة].</div><div>&nbsp;</div><div>المعطيات:</div><div>- الجهة: [وصف قصير]</div><div>- الجمهور: [وصف دقيق، لا كلمة عامة مثل الجميع]</div><div>- الهدف الواحد للحملة: [ما يُراد أن يفعله القارئ بعد القراءة]</div><div>- الرسالة الأساسية في جملة: [الجملة التي يُراد أن تبقى في الذهن]</div><div>- المعلومات الموثقة التي يمكن الاستناد إليها: [قائمة]</div></div>
+  <p class="s-text">وخانة المعلومات الموثقة هي التي تحمي الحملة من الوعود: ما لا يوجد في القائمة لا يجوز أن يظهر في البوستات، ولو كان صحيحًا في الواقع.</p>
+  <p class="note">الهدف واحد، والرسالة واحدة. تعدد الأهداف في الحملة الواحدة يعني أن كل بوست يخدم شيئًا مختلفًا، فتضيع الحملة.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: المهمة والقيود</div>
+  <div class="code code--sm"><div>اكتب خمسة بوستات، كل بوست يحمل فكرة واحدة مختلفة عن الآخر، لا نفس الفكرة بصياغات متعددة.</div><div>&nbsp;</div><div>لكل بوست:</div><div>- سطر أول يجذب الانتباه دون مبالغة.</div><div>- من ٦٠ إلى ٩٠ كلمة.</div><div>- فكرة واحدة، ودليل واحد من المعلومات التي أعطيتك.</div><div>- دعوة واحدة واضحة في النهاية، وهي الدعوة نفسها في كل البوستات.</div><div>&nbsp;</div><div class="code__h">قيود:</div><div>- لا تُعد بوعد لا يمكن الوفاء به.</div><div>- لا تستخدم: فرصة العمر، لا تفوتك، الأفضل، الأول من نوعه، كن جزءًا من التغيير.</div><div>- لا تكرر الجملة الافتتاحية في أكثر من بوست.</div><div>- لا تخترع رقمًا أو موعدًا أو اسمًا.</div><div>- إيموجي واحد كحد أقصى في البوست، أو بلا إيموجي.</div><div>&nbsp;</div><div>في النهاية اكتب قائمة من خمسة أسطر: الفكرة التي يقوم عليها كل بوست في سطر واحد، ثم سطر أخير يذكر أي فكرة تكررت بينها.</div></div>
+<p class="s-text">وعدد البوستات محدد بخمسة لأن العدد الأقل يجعل الحملة قصيرة، والأكثر يجعلها مملة. العدد يُعدل حسب مدة الحملة، والقيود تبقى كما هي.</p>
+  </div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">الجمهور الدقيق والدعوة الواحدة</div>
+  <p class="s-text">تحديد الجمهور يستحق وقتًا. جملة الجمهور التي تقول شباب لا تعطي شيئًا، وجملة الجمهور التي تقول طلاب في السنة الأخيرة يبحثون عن تدريب صيفي تغير المفردات والأمثلة والاعتراضات التي يجيب عنها البوست.</p>
+  <p class="s-text">والقيد الخاص بالدعوة الواحدة مهم لأن الحملات تفشل غالبًا لا بسبب النص بل بسبب ثلاث دعوات في البوست الواحد: سجل، وشارك، وتابعنا. القارئ الذي يُطلب منه ثلاثة أشياء لا يفعل واحدًا.</p>
+  <p class="s-text">ويمكن اختبار دقة الجمهور بسؤال واحد: هل يمكن وصفه بشخص تعرفه؟ إن كان الوصف ينطبق على أي شخص، فهو ليس وصفًا.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">جمهور محدد، وهدف واحد، ودعوة واحدة متكررة. ثلاثة قرارات تُتخذ قبل كتابة أول كلمة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">السطر الأخير هو الجزء العملي في هذا البرومنت</div>
+  <p class="s-text">طلب قائمة بالأفكار يجبر الأداة على أن تنظر إلى ما كتبته كنظرة القارئ، فتكشف التكرار الذي لا يظهر عند قراءة البوستات واحدًا بعد الآخر. وفي كثير من الجولات الأولى تخرج فكرتان متقاربتان، وهذا طبيعي.</p>
+  <p class="s-text">وحين يحدث ذلك، يُطلب استبدال واحدة منهما بفكرة من زاوية أخرى، لا بإعادة صياغتها. إعادة الصياغة تحافظ على التكرار وتغيّر شكله فقط.</p>
+  <p class="s-text">وفي الحملات الطويلة يمكن تطبيق القائمة على كل خمسة بوستات على حدة، فيبقى التنوع داخل كل مجموعة وقائمًا بين المجموعات.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">القائمة في آخر الناتج هي أداة مراجعة داخلية. وجودها في البرومنت يوفر جولة كاملة من القراءة اليدوية.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي: قبل</div>
+  <div class="ex ex--bad"><div class="ex__label">بوست بلا برومنت</div><div class="ex__text">انضم إلينا في رحلة تعلم ممتعة ومميزة، فرصة العمر لا تفوتها! برنامجنا يقدم لك خبرات حقيقية ومهارات متكاملة تجعلك جاهزًا لسوق العمل، سجل الآن وكن جزءًا من التغيير، وشارك البوست مع أصدقائك، وتابع صفحتنا ليصلك كل جديد.</div></div>
+  <ul class="blist"><li>ثلاث دعوات في بوست واحد: سجل، وشارك، وتابعنا.</li><li>ولا تحمل معلومة واحدة: لا مدة، ولا محتوى، ولا موعد.</li><li>وثلاث عبارات محفوظة تعرفها العين قبل أن تقرأها.</li></ul>
+  <p class="s-text">ولاحظ أن هذا النص يمكن نشره لأي برنامج في أي مجال، وهو ما يجعله غير صالح لأي برنامج بعينه.</p>
+  <p class="note">الفرق بين هذا البوست والبوست الجيد ليس في جودة الكتابة، بل في وجود معلومات تصلح للقارئ.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي: بعد</div>
+  <div class="ex ex--good"><div class="ex__label">البوست الأول من الحملة</div><div class="ex__text">البرنامج الصيفي مدته ستة أسابيع، بواقع ثلاث ورش أسبوعيًا، في التصوير والمونتاج والكتابة للإنترنت. التسجيل مفتوح حتى [التاريخ]، والمقاعد محدودة. التسجيل من الرابط في أول تعليق.</div></div>
+  <div class="ex ex--good"><div class="ex__label">بوست آخر من الحملة نفسها</div><div class="ex__text">أكثر ما يشغل من يتعلم المونتاج أول مرة ليس البرنامج، بل اختيار اللقطات. في البرنامج نبدأ من هنا: مشهد واحد، ثلاث طرق لتقطيعه، ثم مقارنة. التسجيل مفتوح حتى [التاريخ].</div></div>
+  <p class="s-text">والبوست الثاني لا يكرر الأول ولا يناقضه: الأول يقول ما البرنامج ومتى، والثاني يقول ما الذي يتعلمه المشارك فيه. والاثنان يخدمان الهدف نفسه.</p>
+  <p class="note">والدعوة واحدة في الاثنين، وهذا هو الفرق بين حملة وسلسلة إعلانات متشابهة.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثانية</div><div class="s-mark">بوستات الحملة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">ما يُراجع في الناتج قبل النشر</div>
+  <div class="steps"><div class="step"><div class="step__n">٠١</div><div class="step__t">هل كل بوست يحمل معلومة جديدة، أم يعيد الفكرة نفسها بصياغة أخرى؟</div></div><div class="step"><div class="step__n">٠٢</div><div class="step__t">هل الدعوة واحدة في كل البوستات، أم تتغير من بوست إلى آخر؟</div></div><div class="step"><div class="step__n">٠٣</div><div class="step__t">هل يوجد وعد لا يمكن الوفاء به، مثل نتائج مضمونة أو فرص عمل مؤكدة؟</div></div><div class="step"><div class="step__n">٠٤</div><div class="step__t">هل كل رقم وموعد واسم في النص موجود في المعطيات؟</div></div></div>
+  <p class="s-text">وإن ظهرت في القائمة فكرتان متقاربتان، فالعلاج ليس حذف واحدة، بل طلب زاوية ثالثة من الجمهور نفسه: اعتراض متكرر، أو سؤال يتكرر، أو خطأ شائع في المجال.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الوعد الذي لا يمكن الوفاء به لا يُلاحظ عند النشر، ويُطالب به أول تعليق. حذفه قبل النشر أرخص.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide divider">
+<div class="divider__num">٠٤</div>
+<div class="divider__inner"><div class="divider__title">سكريبت الريلز</div><div class="divider__sub">من ٢٠ إلى ٤٥ ثانية، بجدول توقيت وصورة وتعليق</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">متى تستخدمها: عيبان يعالجهما الشكل قبل النص</div>
+  <p class="s-text">تُستخدم عند وجود ريلز من ٢٠ إلى ٤٥ ثانية، لوحده أو داخل حملة. أشيع عيب في السكريبتات المكتوبة بالذكاء الاصطناعي أن كلامها أكثر من الوقت المتاح، والعيب الثاني أن كلامها لا يمكن تصويره.</p>
+  <p class="s-text">الوصفة هنا تعالج العيبين بالشكل قبل النص: جدول من أربعة أعمدة يجبر كل جملة على أن يكون لها توقيت وصورة. والجملة التي لا صورة لها تُحذف في مرحلة الكتابة، لا في المونتاج.</p>
+  <p class="s-text">والعيب الثاني أخطر من الأول: السكريبت الذي لا يمكن تصويره يبدو جيدًا على الورق، ثم يتحول في المونتاج إلى نص مكتوب على الشاشة بلا مشاهد.</p>
+  <p class="note">الحالة التي لا تصلح لها: فيديو طويل أو مقابلة. الجدول بالثواني يفيد في القصير فقط.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">السكريبت الجيد خطة تصوير، لا نص يُقرأ. وهذا ما يقرره عمود الصورة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: الدور والمعطيات</div>
+  <div class="code"><div class="code__h">أنت كاتب سكريبتات فيديو قصير لمنصات التواصل.</div><div>&nbsp;</div><div>المعطيات:</div><div>- الموضوع: [الفكرة في جملة]</div><div>- الجهة: [وصف قصير]</div><div>- الجمهور: [وصف دقيق]</div><div>- المدة: [٣٠] ثانية</div><div>- ما يمكن تصويره فعلًا: [أماكن، أشخاص، لقطات متاحة، أو اكتب: لا يوجد سوى لقطات من الهاتف]</div><div>- المعلومات الموثقة: [قائمة]</div></div>
+  <p class="s-text">والمدة في المعطيات تحدد كل شيء بعدها: عدد الجمل، وسرعة التعليق، وعدد اللقطات الممكنة في الثواني المتاحة.</p>
+  <p class="note">خانة ما يمكن تصويره هي التي تمنع السكريبت من طلب مشاهد لا وجود لها، وهي الخانة التي يتخطاها أكثر الناس.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: المهمة والشروط</div>
+  <div class="code code--sm"><div>اكتب سكريبتًا في جدول من أربعة أعمدة: التوقيت بالثواني، وما يظهر على الشاشة، والتعليق الصوتي، والنص المكتوب على الفيديو.</div><div>&nbsp;</div><div class="code__h">الشروط:</div><div>- التعليق الصوتي لا يزيد عن [٧٥] كلمة للمدة الكاملة، لأن القراءة الواضحة نحو كلمتين ونصف في الثانية.</div><div>- جمل قصيرة، كل جملة تنتهي بمعنى.</div><div>- كل ما يُقال يجب أن يكون قابلًا للتصوير بما كتبته في عمود الشاشة.</div><div>- أول ثلاث ثوان تحمل السبب الذي يجعل المشاهد يكمل المشاهدة، بلا مبالغة.</div><div>- آخر أربع ثوان دعوة واحدة.</div><div>- لا تذكر رقمًا غير موجود في المعلومات التي أعطيتك.</div><div>- الكلمات التي قد تُنطق خطأ اكتبها مشكَّلة.</div><div>&nbsp;</div><div>بعد الجدول اكتب قائمة: الجمل التي تحتاج صورة غير متاحة، وبديلًا عمليًا لكل واحدة.</div></div>
+<p class="s-text">ولاحظ أن شرط التصوير مكتوب كقيد لا كملاحظة: كل ما يُقال يجب أن يكون قابلًا للتصوير بما في عمود الشاشة، وهذا ما يجعل الجدول خطة لا نصًا.</p>
+  </div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">حساب الكلمات مقابل الثواني ليس تفصيلة</div>
+  <p class="s-text">الكلام المكتوب يُقرأ في الرأس أسرع من نطقه، فسكريبت يبدو معقولًا على الورق يصبح مستعجلًا في التسجيل. وحين تُحدد المدة والحد الأقصى للكلمات في البرومنت، تصبح الأداة مضطرة إلى الحذف بدلًا من الإضافة، وهذا هو الاتجاه الصحيح.</p>
+  <table class="tbl"><tr><th>المدة</th><th>الحد التقريبي للكلام</th><th>ما يحدث بلا حد</th></tr><tr><td>٢٠ ثانية</td><td>نحو ٥٠ كلمة</td><td>سكريبت يُقرأ في ٣٥ ثانية</td></tr><tr><td>٣٠ ثانية</td><td>نحو ٧٥ كلمة</td><td>حذف كلمات من كل جملة في المونتاج</td></tr><tr><td>٤٥ ثانية</td><td>نحو ١١٠ كلمات</td><td>تعليق صوتي غير مفهوم في آخره</td></tr></table>
+  <p class="s-text">والحد الأقصى للكلمات ليس قاعدة عامة، هو تقدير للقراءة الواضحة. القراءة السريعة تسمح بأكثر، لكنها تفقد المشاهد المعلومة الأخيرة.</p>
+  <p class="note">عند تجاوز المدة، تُحذف جملة كاملة لا كلمات من كل جملة، لأن الحذف المتفرق يترك جملًا بلا معنى.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">عمود الصورة ليس عمودًا ثانويًا</div>
+  <p class="s-text">كتابة عمود ما يظهر على الشاشة أولًا تكشف أن نصف الجمل المكتوبة لا صورة لها، وحينها تُعاد كتابة الجملة أو تُغير الصورة، وكلاهما أرخص من أن يُكتشف ذلك في المونتاج.</p>
+  <p class="s-text">والطلب الأخير بقائمة الصور الناقصة وبدائلها يحول السكريبت من نص إلى خطة تصوير يمكن تسليمها لمن يصوّر، بلا شرح إضافي.</p>
+  <p class="s-text">ويمكن البدء بعمود الشاشة وحده قبل كتابة أي كلمة: خمس لقطات متاحة تحدد ما يمكن قوله، لا العكس.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">كل جملة في السكريبت لها صورة أو تُحذف. هذا هو الاختبار الذي يوفّر يوم تصوير.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي: قبل</div>
+  <div class="ex ex--bad"><div class="ex__label">نص لا يمكن تصويره</div><div class="ex__text">في إطار اهتمامنا بتنمية مهارات الشباب وتأهيلهم لسوق العمل، نقدم لكم مجموعة من البرامج التدريبية المتكاملة التي تشمل العديد من المجالات المهمة والتي يقدمها نخبة من المدربين، فسارع بالتسجيل الآن وانضم إلينا لتستفيد من هذه الفرصة الرائعة.</div></div>
+  <ul class="blist"><li>يُقرأ في خمس عشرة ثانية بصعوبة، والمدة المطلوبة ثلاثون.</li><li>لا يمكن تصوير جملة واحدة منه.</li><li>ولا يحمل معلومة عن البرنامج ولا موعده.</li></ul>
+<p class="s-text">والنص يبدو مقبولًا عند القراءة السريعة، والعيب يظهر عند محاولة تصويره: لا مشهد واحد يمكن أن يقابله.</p>
+  </div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي: بعد</div>
+  <table class="tbl"><tr><th>الثانية</th><th>على الشاشة</th><th>التعليق الصوتي</th></tr><tr><td>٠ إلى ٣</td><td>يد تكتب على ورقة ثم تتوقف</td><td>أول صفحة هي الأصعب</td></tr><tr><td>٣ إلى ٩</td><td>لقطة قريبة ليد تكتب سطرًا ثم تشطبه</td><td>ليس لأن الكتابة صعبة، بل لأن الحكم على المكتوب يأتي في اللحظة نفسها</td></tr><tr><td>٩ إلى ١٨</td><td>ثلاث لقطات قصيرة لثلاثة أشخاص يكتبون في أماكن مختلفة</td><td>أول صفحة تُكتب بلا توقف، والحكم يُترك بعدها. المسودة الأولى لا تُنشر</td></tr><tr><td>١٨ إلى ٢٦</td><td>لقطة لورشة، أشخاص حول طاولة</td><td>في الورشة نبدأ دائمًا بهذه الخطوة</td></tr><tr><td>٢٦ إلى ٣٠</td><td>شاشة الهاتف على صفحة التسجيل</td><td>التسجيل مفتوح حتى [التاريخ]</td></tr></table>
+  <p class="s-text">ولاحظ أن التعليق الصوتي كله أقل من الحد الأقصى للكلمات، وأن كل سطر له لقطة محددة، وأن الثواني الثلاثين موزعة توزيعًا يمكن تصويره فعلًا.</p>
+  <p class="note">كل سطر في هذه النسخة له صورة وتوقيت ووظيفة، والكلام فيها أقل مما تبدو عليه عند القراءة.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الثالثة</div><div class="s-mark">سكريبت الريلز</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">ما يُراجع في الناتج قبل النشر</div>
+  <div class="steps"><div class="step"><div class="step__n">٠١</div><div class="step__t">قراءة التعليق الصوتي بصوت عال مع ساعة. إن تجاوز المدة، تُحذف جملة كاملة.</div></div><div class="step"><div class="step__n">٠٢</div><div class="step__t">كل لقطة مذكورة في عمود الشاشة: هل هي موجودة فعلًا أو يمكن تصويرها؟</div></div><div class="step"><div class="step__n">٠٣</div><div class="step__t">أول ثلاث ثوان: هل تحمل سببًا للمشاهدة، أم مقدمة يمكن حذفها؟</div></div><div class="step"><div class="step__n">٠٤</div><div class="step__t">الكلمات الصعبة: هل كُتبت مشكَّلة كما طُلب في البرومنت؟</div></div></div>
+  <p class="s-text">وإن لم تكن بعض اللقطات متاحة، فالبديل موجود في قائمة آخر الناتج، ويمكن اختيار بديل منها قبل التصوير لا بعده.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">القراءة بصوت عال هي المراجعة الحقيقية للسكريبت، ولا بديل عنها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide divider">
+<div class="divider__num">٠٥</div>
+<div class="divider__inner"><div class="divider__title">بروفايل الشخصية</div><div class="divider__sub">تعريف بشخص، بلا صفة لا يسندها شيء في النص</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:33px;">
+  <div class="s-title">متى تستخدمها: النوع التحريري الأكثر امتلاءً بالصفات</div>
+  <p class="s-text">تُستخدم عند وجود تعريف بشخصية في منشور أو مجلة أو صفحة، أو بروفايل مهني قصير، أو سيرة في صفحة فريق. والبروفايل أكثر نوع تحريري يُملأ بالصفات، لأن الصفة أسهل من المعلومة وأسرع في الكتابة.</p>
+  <p class="s-text">الوصفة هنا تجعل الصفة بلا دليل خطأ يجب تصحيحه، لا أسلوبًا مقبولًا. وهذا هو الفرق بين بروفايل يمكن استبدال اسم صاحبه فيه، وبروفايل لا يصلح لغيره.</p>
+  <p class="s-text">والبروفايل يُستخدم أيضًا داخل المؤسسة: صفحة فريق، أو تعريف بمتحدث، أو سيرة في مقترح تدريب. وفي كل حالة، المعلومة أهم من الصياغة.</p>
+  <p class="note">الحالة التي لا تصلح لها: نص رثاء أو كلمة تقدير شخصية. هذه ليست كتابة تحريرية، ولها قواعدها المختلفة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">البروفايل الجيد لا يمكن نقل اسم صاحبه إلى غيره، لأن فيه تاريخًا ورقمًا وقرارًا محددًا.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: الدور والمعطيات</div>
+  <div class="code"><div class="code__h">أنت محرر بروفايلات.</div><div>&nbsp;</div><div>المعطيات:</div><div>- الاسم واللقب كما وردا: [...]</div><div>- الموقع المهني الحالي: [...]</div><div>- أبرز الإنجازات بأرقامها كما وردت: [...]</div><div>- سنوات الخبرة أو أبرز المحطات: [...]</div><div>- اقتباس متاح بنصه: [...] أو اكتب: لا يوجد</div><div>- الطول المطلوب: [٢٠٠] كلمة</div><div>- الجهة التي سيُنشر عندها والجمهور: [...]</div></div>
+  <p class="s-text">وخانة الطول مهمة لأنها تفرض الاختيار: مئتا كلمة لا تكفي لكل المحطات، فيجب الإبقاء على أهم إنجازين واختصار ما بعدهما.</p>
+  <p class="note">خانة الاقتباس منفصلة عن بقية المعطيات، لأن الاقتباس هو أخطر ما يخرج من هذا النوع من النصوص.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: المهمة والقيود</div>
+  <div class="code code--sm"><div>اكتب البروفايل بهذا الترتيب:</div><div>- من هو في جملتين: ما يفعله الآن، وأين.</div><div>- أهم إنجاز، بالأرقام كما وردت.</div><div>- ما يعنيه هذا العمل لمن يستفيد منه.</div><div>- الاقتباس إن وجد، ثم سطر عن السياق.</div><div>&nbsp;</div><div class="code__h">قيود:</div><div>- لا صفة بلا دليل من المعطيات. إن كتبت كلمة رائد أو متميز أو واسع الخبرة، يجب أن يكون في النص ما يسندها.</div><div>- لا تُضف جائزة أو تاريخًا أو إنجازًا أو مؤسسة غير مذكورة.</div><div>- لا تحول السيرة إلى رأي في الشخص.</div><div>- لا تكتب: مسيرة حافلة، بصمة لا تُنسى، رؤية ثاقبة، صاحب رؤية.</div><div>- إن كانت معلومة أساسية ناقصة، اكتب مكانها: غير متوفر، ولا تكملها بالتخمين.</div><div>&nbsp;</div><div>في النهاية اكتب سطرًا واحدًا: ما الذي يحتاجه هذا البروفايل ليكون كاملًا.</div></div>
+<p class="s-text">ولاحظ أن الترتيب يبدأ بالحاضر لا بالتاريخ، لأن القارئ يريد أن يعرف أولًا ما يفعله الشخص الآن، ثم كيف وصل إلى هنا.</p>
+  </div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:34.5px;">
+  <div class="s-title">الصفة التي لا يسندها شيء هي المشكلة</div>
+  <p class="s-text">كلمة رائد أو متميز أو واسع الخبرة يمكن أن يوصف بها مئات الأشخاص، ولهذا لا تخبر القارئ شيئًا. والقيد في البرومنت لا يمنع الصفة فقط، بل يلزم الكاتب بأن يضع بجانبها ما يسندها في النص نفسه.</p>
+  <p class="s-text">النص لا يخسر شيئًا بحذف كلمة متميز، ويكسب كثيرًا بذكر ما فعله الشخص فعلًا: عدد الدورات، وسنة القرار، والنتيجة التي تغيرت بعده.</p>
+  <p class="s-text">ويمكن اختبار كل جملة بسؤال: هل تخبر هذه الجملة شيئًا لا يعرفه من لا يعرف الشخص؟ إن كان الجواب لا، فهي جملة تُحذف ولو كانت جميلة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">كل صفة في البروفايل تحتاج جملة تسندها. إن لم توجد، تُحذف الصفة لا الجملة.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">السطر الأخير هو الأكثر فائدة في هذا البرومنت</div>
+  <p class="s-text">البروفايل الناقص لا يبدو ناقصًا على الورق، بل يبدو مكتملًا لأن الصفات تغطي الفراغ. وحين يُطلب من الأداة أن تقول ما ينقصها، تخرج قائمة صغيرة تُذهب بها إلى صاحب السيرة، بدلًا من نشر نص لا يعرف القارئ منه شيئًا يمكن تذكره.</p>
+  <p class="s-text">والاقتباس له موضع محدد وخانة منفصلة. الاقتباس الذي تكتبه الأداة بلسان شخص لم يقله أخطر ما يخرج من هذا النوع، لأنه يُنشر باسم صاحبه ويصعب تصحيحه بعد ذلك.</p>
+  <p class="s-text">والقائمة التي تخرج من هذا السطر تصلح أن تكون رسالة واحدة إلى صاحب السيرة، بدلًا من ثلاثة أسئلة متفرقة في مراحل النشر.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">قائمة النواقص ليست عيبًا في النص، هي خريطة لما يجب سؤاله قبل النشر.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي بأرقام افتراضية: قبل</div>
+  <div class="ex ex--bad"><div class="ex__label">بروفايل بلا برومنت</div><div class="ex__text">مدرب متميز وصاحب رؤية ثاقبة، يمتلك خبرة واسعة في مجاله، وقدم خلال مسيرته الحافلة الكثير من الإنجازات التي تركت بصمة لا تُنسى في نفوس المتدربين، ويتميز بأسلوب فريد يجمع بين العمق والسهولة، وهو من الكفاءات التي يعتمد عليها في تطوير البرامج التدريبية.</div></div>
+  <ul class="blist"><li>يمكن نقل هذا النص إلى أي شخص في أي مجال، وهذا هو اختباره الذي يكشف نفسه.</li><li>لا تاريخ، ولا رقم، ولا قرار محدد.</li><li>كل صفة فيه بلا سند واحد في النص.</li></ul>
+<p class="s-text">ولاحظ أن الصفات هنا لا تقول شيئًا يمكن التحقق منه، ولهذا تصلح لأي شخص في أي مجال.</p>
+  </div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي: بعد</div>
+  <div class="ex ex--good"><div class="ex__label">النص بالوصفة نفسها</div><div class="ex__text">يدرّب أحمد سامي في مركز تدريب مهني منذ ٢٠١٦، وأشرف على ٢٤ دورة في السلامة المهنية. وفي ٢٠٢٥ أعاد تنظيم برنامج السلامة للورش الصغيرة بعد أن كانت مدة التدريب فيه يومين متصلين، وقسمه إلى أربع جلسات أسبوعية، وارتفع عدد من أكمل البرنامج من ٦١ إلى ٨٨ متدربًا في الدورة التالية، بحسب أرقام المركز. ويستفيد من ذلك من يعمل في ورش لا يستطيع أصحابها إيقاف العمل يومين كاملين.</div></div>
+  <p class="s-text">والانتقال من ٦١ إلى ٨٨ هو أهم سطر في النص، لأنه يصف نتيجة لا وصفًا. والنتيجة يمكن التحقق منها، والوصف لا يمكن.</p>
+  <p class="note">النسخة الثانية لا تصلح لغير أحمد سامي، لأن فيها تاريخًا ورقمًا وقرارًا محددًا. والاقتباس في النص الأصلي مكتوب بين قوسين لأنه غير متاح، وهذا ما يجب أن يبقى كذلك حتى يصل نصه.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الرابعة</div><div class="s-mark">بروفايل الشخصية</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">ما يُراجع في الناتج قبل النشر</div>
+  <div class="steps"><div class="step"><div class="step__n">٠١</div><div class="step__t">كل جائزة وتاريخ ونسبة: هل هي في المعطيات التي أُعطيت للأداة؟</div></div><div class="step"><div class="step__n">٠٢</div><div class="step__t">كل صفة: هل بجانبها ما يسندها في النص نفسه؟</div></div><div class="step"><div class="step__n">٠٣</div><div class="step__t">الاقتباس: هل قاله صاحبه فعلًا، أم صياغة بلسانه؟</div></div><div class="step"><div class="step__n">٠٤</div><div class="step__t">قائمة النواقص: هل كل بند فيها حُسم مع صاحب السيرة قبل النشر؟</div></div></div>
+  <p class="s-text">وإن كان الاقتباس غير متاح، فالأفضل حذفه لا صياغته، لأن سطر السياق الذي يتبعه لن يعوض غياب كلام صاحبه.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">البروفايل يُنشر باسم شخص، والخطأ فيه لا يُصلح بحذف منشور بعد أن يُقرأ.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide divider">
+<div class="divider__num">٠٦</div>
+<div class="divider__inner"><div class="divider__title">تحليل محتوى الصفحة</div><div class="divider__sub">أرقام فعلية تتحول إلى أنماط وخطة</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">متى تستخدمها: بشرط وجود أرقام</div>
+  <p class="s-text">تُستخدم قبل بدء إدارة محتوى صفحة، أو بعد شهر من العمل لتقييم ما جرى، أو لمقارنة صفحتين في مجال واحد. والشرط أن تُدخل أرقامًا فعلية، فبدون أرقام يصبح التحليل انطباعًا طويلًا.</p>
+  <p class="s-text">الانطباع ليس خطأ في نفسه، لكنه لا يُبنى عليه قرار. الجملة التي تقول التفاعل ضعيف لا تخبر أين ضعيف، ولا في أي نوع من المنشورات، ولا هل العدد كافٍ للحكم أصلًا.</p>
+  <p class="s-text">والفرق بين التحليل والانطباع أن الأول يذكر عدد المنشورات ومتوسط كل نوع، والثاني يذكر شعورًا عامًا لا يُقاس.</p>
+  <p class="note">الحالة التي لا تصلح لها: صفحة جديدة بعدد منشورات أقل من عشرة. التحليل سيكون وصفًا لا استنتاجًا.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">جدول الأرقام قبل البرومنت. إن لم يكن الجدول جاهزًا، فالتحليل سيكون رأيًا في شكل تحليل.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: الدور والبيانات والخطوات</div>
+  <div class="code code--sm"><div class="code__h">أنت محلل محتوى لمنصات التواصل.</div><div>&nbsp;</div><div>البيانات: منشورات صفحة على [المنصة] خلال [الفترة]، ولكل منشور: النص، ونوع المحتوى (صورة أو فيديو أو نص)، وعدد التفاعلات، وعدد المشاهدات إن وجد. [يُلصق الجدول هنا]</div><div>&nbsp;</div><div>اعمل ثلاث خطوات:</div><div>١. صنّف المنشورات إلى أنواع، واذكر عدد المنشورات في كل نوع، ثم متوسط التفاعل لكل نوع.</div><div>٢. استخرج الأنماط: ما الموضوعات والصيغ التي جاءت في المنشورات الأعلى تفاعلًا، وما المشترك بينها، مع ذكر أمثلة من المنشورات نفسها.</div><div>٣. اقترح خطة عشرة منشورات للفترة القادمة: لكل منشور الفكرة والصيغة والهدف.</div></div>
+  <p class="s-text">ولاحظ أن البيانات مطلوبة كجدول، لأن التحليل بلا جدول يتحول إلى وصف عام، وهو ما يحدث في أغلب التحليلات التي تُطلب شفهيًا.</p>
+  <p class="note">ذكر عدد المنشورات مع كل متوسط مطلوب في الخطوة الأولى نفسها، لأن المتوسط وحده لا يعني شيئًا.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">النص الجاهز: القيود</div>
+  <div class="code"><div class="code__h">قيود:</div><div>- لا تُضف رقمًا غير موجود في البيانات.</div><div>- افصل بين ما هو موجود في الأرقام وما هو استنتاج، وضع الاستنتاجات في فقرة منفصلة تبدأ بكلمة: استنتاج.</div><div>- لا تجزم بسبب الأداء، فالأرقام تُظهر الارتباط لا السبب.</div><div>- إن كان عدد المنشورات أقل من عشرة، قل ذلك، ولا تعمم على فترة أطول.</div><div>- لا تحكم على نوع محتوى بعدد منشورات أقل من ثلاثة.</div></div>
+  <p class="s-text">والقيدان الأخيران يمنعان التعميم من فترة قصيرة والحكم من عينة صغيرة، ويحميان الخطة من قرار مبني على صدفة.</p>
+  <p class="note">القيد الأخير يبدو تقنيًا وهو جوهري: صفحة فيها منشور فيديو واحد بتفاعل عالٍ لا تعني أن الفيديو هو الأفضل، تعني أن هناك منشورًا واحدًا.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">المتوسط بلا عدد منشورات يخدع</div>
+  <p class="s-text">المتوسط الحسابي بلا عدد المنشورات يخدع أشد ما يخدع في هذا النوع من التحليل. نوع محتوى له منشوران بمتوسط مئة تفاعل قد يكون أضعف من نوع له عشرة منشورات بمتوسط ثمانين، لأن الأول قد يكون صدفة والثاني نمطًا.</p>
+  <p class="s-text">ولهذا يُطلب العدد في الخطوة الأولى نفسها، ويُمنع الحكم على نوع بعدد أقل من ثلاثة منشورات. القيد لا يقلل التحليل، بل يمنع استنتاجًا سينهار في الشهر التالي.</p>
+  <p class="s-text">ويمكن إضافة عدد المشاهدات إلى الجدول إن كانت متاحة، لأن التفاعل وحده لا يقيس الوصول، والمشاهدات وحدها لا تقيس الاستجابة.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">كل متوسط يُكتب بجانبه عدد منشوراته. الرقم الذي يُفهم بلا سياقه يُقرأ خطأ.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">الفصل بين الأرقام والاستنتاج يجعل التحليل قابلًا للنقاش</div>
+  <p class="s-text">حين يُكتب الفيديو أفضل من الصورة، فهذه جملة تُناقش بلا دليل. وحين يُكتب أن متوسط تفاعل الفيديو ١٢٠ على أربعة منشورات، ومتوسط تفاعل الصورة ٩٥ على سبعة، وأن الفرق قد يعود إلى أن منشورات الفيديو كانت عن موضوعات مختلفة، فهذه جملة يمكن أن تُبنى عليها خطة.</p>
+  <p class="s-text">والاستنتاج المكتوب في فقرة منفصلة يسهل مراجعته وحذفه إن ثبت خطؤه، بعكس الاستنتاج المخلوط بالأرقام الذي يصعب فصله بعد ذلك.</p>
+  <p class="s-text">وفي التقرير النهائي يمكن قراءة الأرقام وحدها بلا استنتاج، وهذا ما يجعل التحليل صالحًا لشخص آخر يبني عليه قرارًا مختلفًا.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الأرقام تُنقل، والاستنتاج يُعلن. الخلط بينهما هو ما يجعل التحليل يبدو رأيًا.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي بأرقام افتراضية: قبل</div>
+  <div class="ex ex--bad"><div class="ex__label">تحليل بلا بيانات</div><div class="ex__text">الصفحة تحتاج إلى محتوى أفضل وأكثر انتظامًا، والتفاعل ضعيف بشكل عام، ويجب الاهتمام بجودة الصور وزيادة عدد المنشورات والتركيز على الفيديوهات القصيرة لأنها الأكثر انتشارًا في الوقت الحالي، مع تحسين التوقيت.</div></div>
+  <ul class="blist"><li>لا رقم واحد في النص.</li><li>يوصي بالفيديو بلا مقارنة، ويوصي بزيادة العدد بلا سبب.</li><li>يصلح كرأي في اجتماع، ولا يصلح كخطة.</li></ul>
+<p class="s-text">ولاحظ أن التوصية بزيادة عدد المنشورات قد تكون صحيحة، لكنها في هذا النص تخمين لا نتيجة، لأنها لم تُبن على عدد ولا على مقارنة.</p>
+  </div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">مثال توضيحي: بعد</div>
+  <div class="ex ex--good"><div class="ex__label">النص بالوصفة نفسها</div><div class="ex__text">البيانات: ١٢ منشورًا في ثلاثين يومًا، منها أربعة مقاطع فيديو وست صور ومنشوران نصيان. الأرقام: متوسط تفاعل الفيديو ١٢٠، والصورة ٩٥، والنص ٤٠. الأنماط: أعلى ثلاثة منشورات كانت عن أسئلة يتلقاها الفريق من الجمهور، وكلها فيديو أقصر من ٢٠ ثانية. استنتاج: يبدو أن صيغة السؤال المباشر هي العامل المشترك، لا نوع المحتوى وحده، لأن منشوري الصورة الأعلى تفاعلًا كانا أيضًا سؤالًا مباشرًا. ويحتاج تأكيد ذلك إلى أربعة منشورات على الأقل من كل نوع في الشهر القادم. الخطة: عشرة منشورات، أربعة منها سؤال مباشر بصيغة فيديو قصير، وثلاثة سؤال مباشر بصيغة صورة، وثلاثة تعريف بالبرامج، مع قياس التفاعل لكل صيغة على حدة.</div></div>
+  <p class="s-text">والخطة في نهاية النص تحدد ما سيُقاس في الشهر القادم: أربعة منشورات من كل نوع على الأقل، وهذا شرط لازم لمعرفة هل الفكرة صحيحة.</p>
+  <p class="note">النسخة الثانية تعرف ما تعرفه، وتعرف ما لا تعرفه، وتضع اختبارًا للشهر القادم.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">الأداة الخامسة</div><div class="s-mark">تحليل محتوى الصفحة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">ما يُراجع في الناتج قبل النشر</div>
+  <div class="steps"><div class="step"><div class="step__n">٠١</div><div class="step__t">كل رقم في الناتج: هل هو موجود في الجدول الذي أُعطيت للأداة؟</div></div><div class="step"><div class="step__n">٠٢</div><div class="step__t">هل عدد المنشورات مذكور مع كل متوسط، أم متوسطات بلا سياق؟</div></div><div class="step"><div class="step__n">٠٣</div><div class="step__t">هل الاستنتاجات في فقرة منفصلة ومكتوبة كاستنتاج، أم مخلوطة بالأرقام؟</div></div><div class="step"><div class="step__n">٠٤</div><div class="step__t">هل الخطة قابلة للتنفيذ بالموارد المتاحة فعلًا، أم تحتاج فريقًا غير موجود؟</div></div></div>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">تحليل يغلق سؤالًا أفضل من تحليل يفتح عشرة. الخطة التي تُنفذ بموارد موجودة هي وحدها التي تُقاس.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide divider">
+<div class="divider__num">٠٧</div>
+<div class="divider__inner"><div class="divider__title">قواعد ثابتة قبل النشر</div><div class="divider__sub">المراجعة جزء من الكتابة، لا خطوة إدارية في آخر الطريق</div></div>
+<div class="s-foot s-foot--dark"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل النشر</div><div class="s-mark">قواعد ثابتة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">كل رقم في النص يجب أن يعود إلى مصدر يُملك</div>
+  <p class="s-text">المصدر تقرير أو إحصائية أو كشف حضور أو رقم أعلنته الجهة نفسها. وإن كان الرقم تقديريًا، يُكتب أنه تقديري. والرقم الذي لا يُعرف مصدره يُحذف، ولا يُعدل إلى رقم يشبهه.</p>
+  <p class="s-text">تعديل الرقم ليبقى قريبًا من الحقيقة هو أخطر من حذفه، لأنه يجعل النص يبدو موثقًا وهو ليس كذلك. والقارئ الذي يكتشف رقمًا واحدًا بلا مصدر يشك في النص كله.</p>
+  <p class="s-text">والحل العملي أن يُكتب بجانب كل رقم في المسودة مصدره، ولو في هامش لا يُنشر. الهامش يختفي عند النشر، والمصدر يبقى في ذاكرة من كتب.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الرقم بلا مصدر ليس معلومة ناقصة، هو خطأ ينتظر وقتًا ليظهر.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل النشر</div><div class="s-mark">قواعد ثابتة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">الأسماء والتصريحات لا تُحسَّن</div>
+  <p class="s-text">الأسماء والألقاب تُنقل كما وردت حرفيًا، بلا اختصار ولا تحسين. والخطأ في اللقب لا يبدو خطأ إملائيًا، بل يبدو قلة تدقيق في شأن صاحبه.</p>
+  <p class="s-text">والتصريح لا يُنشر إلا إذا قاله صاحبه. وإن كان مطلوبًا تصريح متوقع، يُطلب من صاحبه أولًا. والتصريح المكتوب بلسان شخص هو أسرع طريق إلى مشكلة لا تُصلح بحذف منشور، لأن ما يُنسب إلى شخص ينتشر بأسرع مما يُحذف.</p>
+  <p class="s-text">والألقاب تتغير، ولقب اليوم قد لا يكون لقب الشهر القادم. لذلك يُراجع اللقب في تاريخ النشر لا في تاريخ جمع المعلومات.</p>
+  <p class="note">إن لم يكن النص الحرفي متاحًا، يُنقل التصريح بالمعنى بلا علامات تنصيص، ويُذكر أنه بالمعنى.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل النشر</div><div class="s-mark">قواعد ثابتة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">الصفة تحتاج سندًا، والنص يحتاج قراءة بصوت عال</div>
+  <p class="s-text">كل صفة في النص تحتاج ما يسندها في النص نفسه. إن لم يوجد السند، تُحذف الصفة. والنص لا يخسر شيئًا بحذف كلمة متميز، ويكسب كثيرًا بذكر ما فعله الشخص فعلًا.</p>
+  <p class="s-text">والجملة التي يتعثر فيها القارئ بصوته ستتعثر فيها عين قارئ آخر. قراءة النص كاملًا بصوت مسموع قبل النشر تكشف الجمل الطويلة والتكرار، وخصوصًا السطر الأول من كل فقرة.</p>
+  <p class="s-text">والصفة التي لا تُحذف تحتاج جملة كاملة تسندها، لا كلمة أخرى بجانبها، لأن صفتين متجاورتين بلا دليل تبقى صفتين بلا دليل.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">الصوت يكشف ما لا تكشفه الشاشة. القراءة بصوت عال مراجعة كاملة بلا أدوات.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل النشر</div><div class="s-mark">قواعد ثابتة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">علامات الترقيم العادية، ثم الاختبار الأخير</div>
+  <p class="s-text">تُستخدم علامات الترقيم العادية في الكتابة العربية: الفاصلة، والنقطة، والنقطتان، وعلامتا التنصيص العاديتان للاقتباس. والشرطات الطويلة والأقواس المزخرفة تُستبدل بعلامات عادية، لأنها تجعل النص يبدو آليًا في نظر القارئ العربي.</p>
+  <p class="s-text">والاختبار الأخير: تُقرأ كل جملة ويُسأل: لو سُئلت من أين جاءت، هل هناك جواب؟ والجملة التي لا جواب لها تُحذف أو تُعاد كتابتها، ولو كانت أجمل جملة في النص.</p>
+  <p class="s-text">وعلامات التنصيص العادية تكفي للاقتباس، ولا حاجة إلى علامات مزخرفة تلفت النظر إلى الشكل لا إلى النص.</p>
+  <div class="quick"><div class="quick__label">الخلاصة</div><div class="quick__text">جملة واحدة لا يمكن الدفاع عنها كافية لإضعاف نص كامل. حذفها أرخص من شرحها.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper">
+<div class="s-head"><div class="s-kicker">قبل النشر</div><div class="s-mark">قواعد ثابتة</div></div>
+<div class="s-body" style="font-size:35px;">
+  <div class="s-title">قائمة تحقق قبل النشر</div>
+  <p class="s-text">القائمة تُطبق على النص النهائي لا على المسودة، وتُقرأ بندًا بندًا بترتيب الكتابة نفسه: العنوان، ثم أول سطر، ثم الأرقام، ثم الأسماء، ثم التصريحات، ثم الصفات، ثم الترقيم.</p>
+  <div class="cols" style="font-size:1.2em"><div class="col"><ul class="mini"><li>لا عبارات محفوظة مثل في إطار حرص أو نخبة من المتخصصين.</li><li>العنوان يحمل معلومة، لا تعبيرًا عامًا.</li><li>دعوة واحدة في كل بوست أو فيديو.</li><li>علامات ترقيم عادية، بلا أقواس مزخرفة ولا شرطات طويلة.</li><li>قراءة النص كاملًا بصوت عال حتى آخره.</li></ul></div>
+<div class="col col--soft"><ul class="mini"><li>كل رقم في النص له مصدر معروف.</li><li>كل اسم ولقب منقول كما ورد حرفيًا.</li><li>لا تصريح منسوب إلى أحد لم يقله.</li><li>كل صفة بجانبها ما يسندها في النص.</li><li>عدد الكلمات مناسب لزمن القراءة أو لزمن الفيديو.</li></ul></div></div>
+  <p class="note">عشرة أسئلة تُراجع في دقيقتين. المراجعة التي لا تُكتب كقائمة لا تُنفذ في كل مرة.</p>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper closing">
+<div class="s-head"><div class="s-kicker">خلاصة</div><div class="s-mark">البرومنت في العمل الإعلامي</div></div>
+<div class="s-body" style="font-size:35px">
+  <div class="s-title">الخلاصة في ثلاثة أسطر</div>
+  <ul class="blist"><li>البرومنت الجيد ليس طلبًا طويلًا، بل وقائع مكتوبة وقيود قابلة للفحص وشكل محدد.</li><li>أهم سطر في أي برومنت هو الذي يطلب من الأداة أن تقول ما لم تجده، لأنه يحولها من كاتبة إلى مراجعة.</li><li>ولا يُنشر نص قبل أن يكون كل رقم فيه وكل اسم وكل تصريح قابلًا للدفاع عنه.</li></ul>
+  <p class="s-text">ويمكن الرجوع إلى هذه الأسطر الثلاثة عند كل نص جديد، لأنها تغطي ما يمكن أن يخطئ فيه النص قبل أن يصل إلى القارئ.</p>
+  <div class="quick quick--solid"><div class="quick__label">الخلاصة</div><div class="quick__text">الأدوات الخمس تختلف في نوع النص، ولا تختلف في المبدأ: ما لا يُعطى للأداة لا يجوز أن تخترعه.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+<div class="frame"><section class="slide slide--paper closing">
+<div class="s-head"><div class="s-kicker">خطوة واحدة</div><div class="s-mark">الجزء التاسع</div></div>
+<div class="s-body" style="font-size:35px">
+  <div class="s-title">ابدأ بوصفة واحدة على نص حقيقي</div>
+  <p class="s-text">أقرب نص إلى العمل اليومي هو الخبر المؤسسي. تُكتب الوقائع في قائمة: ما حدث، وأين، ومتى، والأرقام، والأسماء والألقاب، والتصريح أو عدمه. ثم يُلصق البرومنت مع القائمة، ويُقرأ الناتج مع الأسئلة الأربعة في قائمة المراجعة.</p>
+  <p class="s-text">جولة واحدة على نص حقيقي تُعلّم أكثر من قراءة المادة كلها، لأنها تكشف الخانة التي كانت ناقصة في الوقائع، وهي غالبًا الخانة التي يُكتشف نقصها في النشر.</p>
+  <div class="quick quick--solid"><div class="quick__label">السلسلة</div><div class="quick__text">الجزء التاسع من سلسلة الإعلام في زمن الذكاء الاصطناعي. ملاك محسن.</div></div>
+</div><div class="s-foot"><span class="s-wm">ملاك محسن | LinkedIn</span><span class="s-num"></span></div></section></div>
+
+</div>
+
+<script>
+(function(){
+  function fit(){
+    document.querySelectorAll('.frame').forEach(function(f){
+      var s = f.querySelector('.slide');
+      if(!s) return;
+      var w = f.clientWidth || 360;
+      var k = w / 1080;
+      s.style.transform = 'scale(' + k + ')';
+      f.style.height = Math.round(1350 * k) + 'px';
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+  document.addEventListener('DOMContentLoaded', fit);
+  setTimeout(fit, 150);
+})();
+</script>
+</body></html>
